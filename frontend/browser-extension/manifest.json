@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "OdaneGuard",
+  "version": "1.0.0",
+  "description": "Advanced cybersecurity tool for real-time URL and content analysis.",
+  "permissions": ["activeTab", "storage", "scripting", "alarms"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "action": {
+    "default_popup": "src/pages/popup/index.html",
+    "default_title": "OdaneGuard Security"
+  },
+  "options_page": "src/pages/options/index.html",
+  "background": {
+    "service_worker": "src/background/index.ts",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/index.ts"],
+      "run_at": "document_end"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

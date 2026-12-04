@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-950 text-slate-50 font-sans antialiased;
+    background-image: radial-gradient(circle at 50% 0%, rgba(7, 93, 254, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 0% 100%, rgba(10, 132, 255, 0.1) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-slate-900/40 backdrop-blur-xl border border-white/10 shadow-2xl;
+  }
+
+  .glass-input {
+    @apply bg-white/5 border border-white/10 focus:border-brand-blue/50 focus:bg-white/10 focus:outline-none transition-all duration-300 placeholder:text-slate-500;
+  }
+
+  .glass-button {
+    @apply bg-brand-blue/10 hover:bg-brand-blue/20 border border-brand-blue/20 text-brand-blue hover:shadow-[0_0_15px_rgba(7,93,254,0.3)] transition-all duration-300 active:scale-95;
+  }
+
+  .glass-button-primary {
+    @apply bg-gradient-to-r from-brand-blue to-brand-accent text-white hover:shadow-[0_0_20px_rgba(7,93,254,0.5)] border-none transition-all duration-300 active:scale-95;
+  }
+}

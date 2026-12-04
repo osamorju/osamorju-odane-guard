@@ -14,6 +14,7 @@ Source code, dataset and analysis outputs for the PhD thesis *Real-Time Phishing
 | `backend/tools/` | Dataset builders, latency benchmark, table and figure generators, standalone tester builder | Chapter 4; Section 5.1.2 |
 | `frontend/outlook-addin/` | Outlook add-in (task pane) | Section 5.4.3 |
 | `frontend/dashboard/` | Analyst dashboard | Section 5.4 |
+| `frontend/browser-extension/` | Odane Guard browser extension (Chrome, Manifest V3; React, TypeScript, Vite) that scans the email open in Gmail, Outlook or Yahoo Mail and shows the verdict panel. Copied from [OSAMOR19/odaneguard_extension](https://github.com/OSAMOR19/odaneguard_extension) at commit f9f62eb | Section 5.4; Appendix B, Figures B2-B3 |
 | `tester/odane_guard_tester.html` | Odane Guard email and URL scanner: a single file that runs in a browser with no back-end | Appendix B |
 | `dataset/features_47.csv` | The 47 features (Table 3.1) for the 14,039 unique emails (5,866 legitimate, 8,173 phishing), with `label` (1 = phishing), `year` and `source` folder. Contains no email text, names or addresses | Section 4.1.3, Figures 4.3-4.4, Table D.1 |
 | `dataset/emails.csv` | Full text of the 14,039 emails (subject, body, headers) from which `features_47.csv` was computed. Contains real message content | Section 4.1 |
@@ -66,7 +67,7 @@ The committed `shap_results.json` and figures are the outputs reported in the th
 
 - **Scanner with no installation:** open `tester/odane_guard_tester.html` in a browser.
 - **Back-end:** see `backend/README.md` (`pip install -r requirements.txt`, `python train.py`, `uvicorn main:app`), or build the Docker image.
-- **Front-end:** see `frontend/README.md`.
+- **Front-end:** see `frontend/README.md`. To build the browser extension: `cd frontend/browser-extension && pnpm install && pnpm extension:build`, then load the `dist` folder in Chrome as an unpacked extension.
 
 ## Not included
 
