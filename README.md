@@ -3,34 +3,34 @@
 <p align="center"><b>Real-time phishing email detection using XGBoost</b><br>PhD research by Jude Osamor, Glasgow Caledonian University</p>
 
 <p align="center">
-  <img alt="PhD Thesis" src="https://img.shields.io/badge/PhD_Thesis-Glasgow_Caledonian_University-5a2d82?style=for-the-badge">
-  <img alt="License" src="https://img.shields.io/badge/License-Apache_2.0-blue?style=for-the-badge&logo=apache&logoColor=white">
-  <img alt="Last commit" src="https://img.shields.io/github/last-commit/osamorju/osamorju-odane-guard?style=for-the-badge">
-  <img alt="Top language" src="https://img.shields.io/github/languages/top/osamorju/osamorju-odane-guard?style=for-the-badge">
+  <img alt="PhD Thesis" src="https://img.shields.io/badge/PhD_Thesis-Glasgow_Caledonian_University-5a2d82?style=flat">
+  <img alt="License" src="https://img.shields.io/badge/License-Apache_2.0-blue?style=flat&logo=apache&logoColor=white">
+  <img alt="Last commit" src="https://img.shields.io/github/last-commit/osamorju/osamorju-odane-guard?style=flat">
+  <img alt="Top language" src="https://img.shields.io/github/languages/top/osamorju/osamorju-odane-guard?style=flat">
 </p>
 
 <p align="center">
-  <img alt="Python" src="https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white">
-  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0.110+-009688?style=for-the-badge&logo=fastapi&logoColor=white">
-  <img alt="XGBoost" src="https://img.shields.io/badge/XGBoost-2.0+-EB5424?style=for-the-badge">
-  <img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-1.4+-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white">
-  <img alt="SHAP" src="https://img.shields.io/badge/SHAP-explainable_AI-8A2BE2?style=for-the-badge">
-  <img alt="Docker" src="https://img.shields.io/badge/Docker-ready-2496ED?style=for-the-badge&logo=docker&logoColor=white">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.11-3776AB?style=flat&logo=python&logoColor=white">
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0.110+-009688?style=flat&logo=fastapi&logoColor=white">
+  <img alt="XGBoost" src="https://img.shields.io/badge/XGBoost-2.0+-EB5424?style=flat">
+  <img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-1.4+-F7931E?style=flat&logo=scikitlearn&logoColor=white">
+  <img alt="SHAP" src="https://img.shields.io/badge/SHAP-explainable_AI-8A2BE2?style=flat">
+  <img alt="Docker" src="https://img.shields.io/badge/Docker-ready-2496ED?style=flat&logo=docker&logoColor=white">
 </p>
 
 <p align="center">
-  <img alt="React" src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black">
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white">
-  <img alt="Vite" src="https://img.shields.io/badge/Vite-build-646CFF?style=for-the-badge&logo=vite&logoColor=white">
-  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white">
-  <img alt="Chrome" src="https://img.shields.io/badge/Chrome-Manifest_V3-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white">
-  <img alt="Outlook" src="https://img.shields.io/badge/Outlook-add--in-0078D4?style=for-the-badge&logo=microsoftoutlook&logoColor=white">
+  <img alt="React" src="https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react&logoColor=black">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat&logo=typescript&logoColor=white">
+  <img alt="Vite" src="https://img.shields.io/badge/Vite-build-646CFF?style=flat&logo=vite&logoColor=white">
+  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?style=flat&logo=tailwindcss&logoColor=white">
+  <img alt="Chrome" src="https://img.shields.io/badge/Chrome-Manifest_V3-4285F4?style=flat&logo=googlechrome&logoColor=white">
+  <img alt="Outlook" src="https://img.shields.io/badge/Outlook-add--in-0078D4?style=flat&logo=microsoftoutlook&logoColor=white">
 </p>
 
 <p align="center">
-  <img alt="Features" src="https://img.shields.io/badge/Features-47_engineered-2ea44f?style=for-the-badge">
-  <img alt="Model" src="https://img.shields.io/badge/Model-calibrated_XGBoost-2ea44f?style=for-the-badge">
-  <img alt="Dataset" src="https://img.shields.io/badge/Dataset-50,000_emails-2ea44f?style=for-the-badge">
+  <img alt="Features" src="https://img.shields.io/badge/Features-47_engineered-2ea44f?style=flat">
+  <img alt="Model" src="https://img.shields.io/badge/Model-calibrated_XGBoost-2ea44f?style=flat">
+  <img alt="Dataset" src="https://img.shields.io/badge/Dataset-50,000_emails-2ea44f?style=flat">
 </p>
 
 <p align="center">
