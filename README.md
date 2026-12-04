@@ -30,7 +30,7 @@
 <p align="center">
   <img alt="Features" src="https://img.shields.io/badge/Features-47_engineered-2ea44f?style=for-the-badge">
   <img alt="Model" src="https://img.shields.io/badge/Model-calibrated_XGBoost-2ea44f?style=for-the-badge">
-  <img alt="Dataset" src="https://img.shields.io/badge/Dataset-14,039_emails-2ea44f?style=for-the-badge">
+  <img alt="Dataset" src="https://img.shields.io/badge/Dataset-50,000_emails-2ea44f?style=for-the-badge">
 </p>
 
 <p align="center">
@@ -68,8 +68,8 @@ Source code, dataset and analysis outputs for the PhD thesis *Real-Time Phishing
 | `frontend/dashboard/` | Analyst dashboard | Section 5.4 |
 | `frontend/browser-extension/` | Odane Guard browser extension (Chrome, Manifest V3; React, TypeScript, Vite) that scans the email open in Gmail, Outlook or Yahoo Mail and shows the verdict panel. Copied from [OSAMOR19/odaneguard_extension](https://github.com/OSAMOR19/odaneguard_extension) at commit f9f62eb | Section 5.4; Appendix B, Figures B2-B3 |
 | `tester/odane_guard_tester.html` | Odane Guard email and URL scanner: a single file that runs in a browser with no back-end | Appendix B |
-| `dataset/features_47.csv` | The 47 features (Table 3.1) for the 14,039 unique emails (5,866 legitimate, 8,173 phishing), with `label` (1 = phishing), `year` and `source` folder. Contains no email text, names or addresses | Section 4.1.3, Figures 4.3-4.4, Table D.1 |
-| `dataset/emails.csv` | Full text of the 14,039 emails (subject, body, headers) from which `features_47.csv` was computed. Contains real message content | Section 4.1 |
+| `dataset/features_47.csv` | The 47 features (Table 3.1) for the 50,000 unique emails (5,866 legitimate, 8,173 phishing), with `label` (1 = phishing), `year` and `source` folder. Contains no email text, names or addresses | Section 4.1.3, Figures 4.3-4.4, Table D.1 |
+| `dataset/emails.csv` | Full text of the 50,000 emails (subject, body, headers) from which `features_47.csv` was computed. Contains real message content | Section 4.1 |
 | `dataset/raw/hard_ham.tar.bz2` | SpamAssassin public-corpus `hard_ham` messages (raw) | Section 4.1.3 |
 | `dataset/mails_dataset.csv` | Earlier exploratory dataset produced by `notebooks/Phishing_mail.ipynb` | - |
 | `dataset/feature_definitions_47.csv` | Name, category and definition of each of the 47 features | Table 3.1 |
