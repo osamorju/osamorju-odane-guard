@@ -1,5 +1,12 @@
 # Odane Guard - front-end
 
+<p align="center">
+  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?style=flat-square&logo=javascript&logoColor=black">
+  <img alt="Office.js" src="https://img.shields.io/badge/Office.js-Outlook_add--in-0078D4?style=flat-square&logo=microsoftoutlook&logoColor=white">
+  <img alt="Chart.js" src="https://img.shields.io/badge/Chart.js-dashboard-FF6384?style=flat-square&logo=chartdotjs&logoColor=white">
+  <img alt="Node.js" src="https://img.shields.io/badge/Node.js-server.js-339933?style=flat-square&logo=nodedotjs&logoColor=white">
+</p>
+
 Outlook add-in and security dashboard for the Odane Guard API (see the back-end README).
 Both clients display only values returned by the API; they contain no demo or simulated data.
 
