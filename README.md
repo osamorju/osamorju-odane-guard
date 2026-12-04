@@ -1,5 +1,17 @@
 # Odane Guard: Real-Time Phishing Email Detection Using XGBoost
 
+<p align="center">
+
+![PhD Thesis](https://img.shields.io/badge/PhD_Thesis-Glasgow_Caledonian_University-5a2d82) ![License](https://img.shields.io/badge/License-Apache_2.0-blue?logo=apache&logoColor=white) ![Last commit](https://img.shields.io/github/last-commit/osamorju/osamorju-odane-guard) ![Repo size](https://img.shields.io/github/repo-size/osamorju/osamorju-odane-guard)
+
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-009688?logo=fastapi&logoColor=white) ![XGBoost](https://img.shields.io/badge/XGBoost-2.0+-EB5424) ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.4+-F7931E?logo=scikitlearn&logoColor=white) ![SHAP](https://img.shields.io/badge/SHAP-explainable_AI-8A2BE2) ![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
+
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black) ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-build-646CFF?logo=vite&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white) ![Chrome](https://img.shields.io/badge/Chrome-Manifest_V3_extension-4285F4?logo=googlechrome&logoColor=white) ![Outlook](https://img.shields.io/badge/Outlook-add--in-0078D4?logo=microsoftoutlook&logoColor=white)
+
+![Detection](https://img.shields.io/badge/Detection-47_engineered_features-2ea44f) ![Model](https://img.shields.io/badge/Model-calibrated_XGBoost-2ea44f) ![Dataset](https://img.shields.io/badge/Dataset-14,039_emails-2ea44f)
+
+</p>
+
 Source code, dataset and analysis outputs for the PhD thesis *Real-Time Phishing Email Detection Using XGBoost Machine Learning Technique* by Jude Osamor (Glasgow Caledonian University).
 
 ## What is in this repository
