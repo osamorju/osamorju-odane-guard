@@ -11,7 +11,7 @@
 |---|---|
 | `features_47.csv` | The 47 engineered features for each email, with `label` (1 = phishing), `year` and `source` |
 | `feature_definitions_47.csv` | Name, category and definition of each feature (thesis Table 3.1) |
-| `emails.csv` | Full text of the emails from which the features were computed |
+| `emails.csv` | Earlier spam/legitimate text dataset used in exploratory work: 5,728 emails (1,368 spam, 4,360 legitimate), columns `text` and `spam` |
 | `mails_dataset.csv` | Earlier exploratory dataset from `notebooks/Phishing_mail.ipynb` |
 | `raw/hard_ham.tar.bz2` | SpamAssassin public-corpus `hard_ham` messages |
 | `build_report.md` | Counts, duplicates removed and header-feature check |

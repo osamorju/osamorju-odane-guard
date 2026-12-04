@@ -6,12 +6,14 @@
 backend/data/*
 !backend/data/.gitkeep
 
-# trained models, logs and generated reports
+# trained models, logs and generated reports (the committed models in backend/models/saved are kept)
 *.ubj
 *.joblib
 *.pkl
+!backend/models/saved/*
 backend/logs/*
 backend/reports/*
+!backend/reports/evaluation_report.json
 !backend/logs/.gitkeep
 !backend/reports/.gitkeep
 
@@ -33,3 +35,5 @@ thesis_figures_and_tables/shap/models/
 thesis_figures_and_tables/shap/reports/
 thesis_figures_and_tables/shap/figs/
 thesis_figures_and_tables/shap/*.npy
+!.env.example
+!examples/*.eml
