@@ -1,7 +1,7 @@
 # 47-feature dataset from the notebook's sources
 
 Messages read: 5,896 legitimate, 8,212 phishing. Exact duplicates removed: 69.
-Kept: 5,866 legitimate (1979-2002), 8,173 phishing (1980-2082).
+Kept: 5,866 legitimate , 8,173 phishing.
 Different emails with identical 47-feature vectors: 3,132.
 
 ## Same-period check of header features (mean per class)
