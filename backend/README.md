@@ -1,5 +1,14 @@
 # Odane Guard - back-end
 
+<p align="center">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white">
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0.110+-009688?style=flat-square&logo=fastapi&logoColor=white">
+  <img alt="XGBoost" src="https://img.shields.io/badge/XGBoost-2.0+-EB5424?style=flat-square">
+  <img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-1.4+-F7931E?style=flat-square&logo=scikitlearn&logoColor=white">
+  <img alt="SHAP" src="https://img.shields.io/badge/SHAP-explanations-8A2BE2?style=flat-square">
+  <img alt="Docker" src="https://img.shields.io/badge/Docker-ready-2496ED?style=flat-square&logo=docker&logoColor=white">
+</p>
+
 Real-time phishing email detection API for the PhD thesis *Real-Time Phishing Email
 Detection Using XGBoost Machine Learning Technique* (Jude Osamor, Glasgow Caledonian University).
 

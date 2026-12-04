@@ -1,20 +1,60 @@
-# Odane Guard: Real-Time Phishing Email Detection Using XGBoost
+<h1 align="center">Odane Guard</h1>
+
+<p align="center"><b>Real-time phishing email detection using XGBoost</b><br>PhD research by Jude Osamor, Glasgow Caledonian University</p>
 
 <p align="center">
-
-![PhD Thesis](https://img.shields.io/badge/PhD_Thesis-Glasgow_Caledonian_University-5a2d82) ![License](https://img.shields.io/badge/License-Apache_2.0-blue?logo=apache&logoColor=white) ![Last commit](https://img.shields.io/github/last-commit/osamorju/osamorju-odane-guard) ![Repo size](https://img.shields.io/github/repo-size/osamorju/osamorju-odane-guard)
-
-![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-009688?logo=fastapi&logoColor=white) ![XGBoost](https://img.shields.io/badge/XGBoost-2.0+-EB5424) ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.4+-F7931E?logo=scikitlearn&logoColor=white) ![SHAP](https://img.shields.io/badge/SHAP-explainable_AI-8A2BE2) ![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
-
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black) ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-build-646CFF?logo=vite&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white) ![Chrome](https://img.shields.io/badge/Chrome-Manifest_V3_extension-4285F4?logo=googlechrome&logoColor=white) ![Outlook](https://img.shields.io/badge/Outlook-add--in-0078D4?logo=microsoftoutlook&logoColor=white)
-
-![Detection](https://img.shields.io/badge/Detection-47_engineered_features-2ea44f) ![Model](https://img.shields.io/badge/Model-calibrated_XGBoost-2ea44f) ![Dataset](https://img.shields.io/badge/Dataset-14,039_emails-2ea44f)
-
+  <img alt="PhD Thesis" src="https://img.shields.io/badge/PhD_Thesis-Glasgow_Caledonian_University-5a2d82?style=for-the-badge">
+  <img alt="License" src="https://img.shields.io/badge/License-Apache_2.0-blue?style=for-the-badge&logo=apache&logoColor=white">
+  <img alt="Last commit" src="https://img.shields.io/github/last-commit/osamorju/osamorju-odane-guard?style=for-the-badge">
+  <img alt="Top language" src="https://img.shields.io/github/languages/top/osamorju/osamorju-odane-guard?style=for-the-badge">
 </p>
+
+<p align="center">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white">
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0.110+-009688?style=for-the-badge&logo=fastapi&logoColor=white">
+  <img alt="XGBoost" src="https://img.shields.io/badge/XGBoost-2.0+-EB5424?style=for-the-badge">
+  <img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-1.4+-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white">
+  <img alt="SHAP" src="https://img.shields.io/badge/SHAP-explainable_AI-8A2BE2?style=for-the-badge">
+  <img alt="Docker" src="https://img.shields.io/badge/Docker-ready-2496ED?style=for-the-badge&logo=docker&logoColor=white">
+</p>
+
+<p align="center">
+  <img alt="React" src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white">
+  <img alt="Vite" src="https://img.shields.io/badge/Vite-build-646CFF?style=for-the-badge&logo=vite&logoColor=white">
+  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white">
+  <img alt="Chrome" src="https://img.shields.io/badge/Chrome-Manifest_V3-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white">
+  <img alt="Outlook" src="https://img.shields.io/badge/Outlook-add--in-0078D4?style=for-the-badge&logo=microsoftoutlook&logoColor=white">
+</p>
+
+<p align="center">
+  <img alt="Features" src="https://img.shields.io/badge/Features-47_engineered-2ea44f?style=for-the-badge">
+  <img alt="Model" src="https://img.shields.io/badge/Model-calibrated_XGBoost-2ea44f?style=for-the-badge">
+  <img alt="Dataset" src="https://img.shields.io/badge/Dataset-14,039_emails-2ea44f?style=for-the-badge">
+</p>
+
+<p align="center">
+  <a href="#what-is-in-this-repository">Contents</a> &middot;
+  <a href="#data-sources">Data</a> &middot;
+  <a href="#reproducing-the-chapter-4-figures">Chapter 4 figures</a> &middot;
+  <a href="#reproducing-the-shap-analysis-section-45">SHAP analysis</a> &middot;
+  <a href="#running-odane-guard">Running</a> &middot;
+  <a href="#author">Author</a>
+</p>
+
+---
+
 
 Source code, dataset and analysis outputs for the PhD thesis *Real-Time Phishing Email Detection Using XGBoost Machine Learning Technique* by Jude Osamor (Glasgow Caledonian University).
 
 ## What is in this repository
+
+<p align="center">
+  <img alt="Back-end" src="https://img.shields.io/badge/Back--end-Python,_FastAPI-3776AB?style=flat-square&logo=python&logoColor=white">
+  <img alt="Front-end" src="https://img.shields.io/badge/Front--end-React,_TypeScript,_Office.js-61DAFB?style=flat-square&logo=react&logoColor=black">
+  <img alt="Notebooks" src="https://img.shields.io/badge/Notebooks-Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white">
+  <img alt="Data" src="https://img.shields.io/badge/Data-CSV-2ea44f?style=flat-square">
+</p>
 
 | Folder / file | Contents | Thesis reference |
 |---|---|---|
@@ -44,6 +84,12 @@ Source code, dataset and analysis outputs for the PhD thesis *Real-Time Phishing
 
 ## Data sources
 
+<p align="center">
+  <img alt="Legitimate" src="https://img.shields.io/badge/Legitimate-5,866_emails-2ea44f?style=flat-square">
+  <img alt="Phishing" src="https://img.shields.io/badge/Phishing-8,173_emails-d73a49?style=flat-square">
+  <img alt="Duplicates removed" src="https://img.shields.io/badge/Duplicates_removed-SHA--256-6a737d?style=flat-square">
+</p>
+
 `features_47.csv` was computed from:
 
 - **Legitimate emails:** the `easy_ham_2` and `hard_ham` folders of the project dataset, containing SpamAssassin public-corpus messages and Enron corpus messages.
@@ -52,6 +98,13 @@ Source code, dataset and analysis outputs for the PhD thesis *Real-Time Phishing
 Exact duplicates were removed (SHA-256 of the message text) before features were computed.
 
 ## Reproducing the Chapter 4 figures
+
+<p align="center">
+  <img alt="pandas" src="https://img.shields.io/badge/pandas-data-150458?style=flat-square&logo=pandas&logoColor=white">
+  <img alt="NumPy" src="https://img.shields.io/badge/NumPy-arrays-013243?style=flat-square&logo=numpy&logoColor=white">
+  <img alt="Matplotlib" src="https://img.shields.io/badge/Matplotlib-figures-11557c?style=flat-square">
+  <img alt="SciPy" src="https://img.shields.io/badge/SciPy-KS_test-8CAAE6?style=flat-square&logo=scipy&logoColor=white">
+</p>
 
 ```
 cd backend
@@ -63,6 +116,12 @@ python ../thesis_figures_and_tables/regenerate_ch4_figures.py --features data/fe
 Using the supplied `dataset/features_47.csv` directly skips the first step.
 
 ## Reproducing the SHAP analysis (Section 4.5)
+
+<p align="center">
+  <img alt="SHAP" src="https://img.shields.io/badge/SHAP-TreeExplainer-8A2BE2?style=flat-square">
+  <img alt="Test set" src="https://img.shields.io/badge/Test_set-702_emails-6a737d?style=flat-square">
+  <img alt="Seed" src="https://img.shields.io/badge/Seed-42-6a737d?style=flat-square">
+</p>
 
 ```
 pip install -r backend/requirements.txt shap
@@ -77,11 +136,23 @@ The committed `shap_results.json` and figures are the outputs reported in the th
 
 ## Running Odane Guard
 
+<p align="center">
+  <img alt="Uvicorn" src="https://img.shields.io/badge/Uvicorn-ASGI_server-499848?style=flat-square">
+  <img alt="Docker" src="https://img.shields.io/badge/Docker-image-2496ED?style=flat-square&logo=docker&logoColor=white">
+  <img alt="Chrome" src="https://img.shields.io/badge/Chrome-extension-4285F4?style=flat-square&logo=googlechrome&logoColor=white">
+  <img alt="Outlook" src="https://img.shields.io/badge/Outlook-add--in-0078D4?style=flat-square&logo=microsoftoutlook&logoColor=white">
+</p>
+
 - **Scanner with no installation:** open `tester/odane_guard_tester.html` in a browser.
 - **Back-end:** see `backend/README.md` (`pip install -r requirements.txt`, `python train.py`, `uvicorn main:app`), or build the Docker image.
 - **Front-end:** see `frontend/README.md`. To build the browser extension: `cd frontend/browser-extension && pnpm install && pnpm extension:build`, then load the `dist` folder in Chrome as an unpacked extension.
 
 ## Not included
+
+<p align="center">
+  <img alt="Secrets" src="https://img.shields.io/badge/Secrets-environment_variables_only-6a737d?style=flat-square">
+  <img alt="Models" src="https://img.shields.io/badge/Models-rebuilt_by_train.py-6a737d?style=flat-square">
+</p>
 
 | Item | Reason / where to find it |
 |---|---|
@@ -90,3 +161,13 @@ The committed `shap_results.json` and figures are the outputs reported in the th
 | API keys and `.env` files | Configured locally through environment variables (see `backend/config.py`) |
 
 Note: `dataset/emails.csv` and the raw messages contain real names, email addresses and message content from public corpora and the phishing collection.
+
+## Author
+
+<p align="center">
+  <img alt="Author" src="https://img.shields.io/badge/Author-Jude_Osamor-5a2d82?style=flat-square">
+  <img alt="Institution" src="https://img.shields.io/badge/Institution-Glasgow_Caledonian_University-5a2d82?style=flat-square">
+  <a href="https://github.com/osamorju"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-osamorju-181717?style=flat-square&logo=github&logoColor=white"></a>
+</p>
+
+**Jude Osamor**, PhD research, Glasgow Caledonian University. Released under the Apache License 2.0 (see `LICENSE`).
