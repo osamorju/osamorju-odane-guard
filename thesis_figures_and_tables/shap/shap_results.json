@@ -1,0 +1,453 @@
+{
+ "base_logodds": 0.27700546383857727,
+ "base_prob": 0.5688119211276288,
+ "total_imp": 12.517932891845703,
+ "top15": [
+  {
+   "rank": 1,
+   "feature": "has_return_path",
+   "cat": "Header-based",
+   "mean_abs": 2.6719391345977783,
+   "mean_phish": 1.547279953956604,
+   "mean_legit": -3.7190358638763428
+  },
+  {
+   "rank": 2,
+   "feature": "received_hops",
+   "cat": "Header-based",
+   "mean_abs": 1.7826215028762817,
+   "mean_phish": 1.412459135055542,
+   "mean_legit": 0.3506189286708832
+  },
+  {
+   "rank": 3,
+   "feature": "has_display_name",
+   "cat": "Header-based",
+   "mean_abs": 1.0831454992294312,
+   "mean_phish": 0.8161934614181519,
+   "mean_legit": -0.9020364880561829
+  },
+  {
+   "rank": 4,
+   "feature": "html_tag_density",
+   "cat": "Content-based",
+   "mean_abs": 0.9636664986610413,
+   "mean_phish": 0.453775554895401,
+   "mean_legit": -0.8408640027046204
+  },
+  {
+   "rank": 5,
+   "feature": "second_person_pronoun_count",
+   "cat": "Linguistic",
+   "mean_abs": 0.6924501061439514,
+   "mean_phish": 0.49419304728507996,
+   "mean_legit": -0.5940449833869934
+  },
+  {
+   "rank": 6,
+   "feature": "urgency_keyword_count",
+   "cat": "Content-based",
+   "mean_abs": 0.5810955166816711,
+   "mean_phish": 0.38540875911712646,
+   "mean_legit": -0.43519115447998047
+  },
+  {
+   "rank": 7,
+   "feature": "first_person_pronoun_count",
+   "cat": "Linguistic",
+   "mean_abs": 0.45733368396759033,
+   "mean_phish": 0.23261967301368713,
+   "mean_legit": -0.31855544447898865
+  },
+  {
+   "rank": 8,
+   "feature": "has_x_mailer",
+   "cat": "Header-based",
+   "mean_abs": 0.413240909576416,
+   "mean_phish": 0.23248526453971863,
+   "mean_legit": -0.2784646153450012
+  },
+  {
+   "rank": 9,
+   "feature": "account_term_count",
+   "cat": "Content-based",
+   "mean_abs": 0.40414905548095703,
+   "mean_phish": 0.2705261707305908,
+   "mean_legit": -0.2747722566127777
+  },
+  {
+   "rank": 10,
+   "feature": "sender_domain_length",
+   "cat": "Header-based",
+   "mean_abs": 0.34179064631462097,
+   "mean_phish": 0.3287478983402252,
+   "mean_legit": -0.10506996512413025
+  },
+  {
+   "rank": 11,
+   "feature": "readability_score",
+   "cat": "Linguistic",
+   "mean_abs": 0.32121384143829346,
+   "mean_phish": -0.0012446671025827527,
+   "mean_legit": -0.20367178320884705
+  },
+  {
+   "rank": 12,
+   "feature": "sentence_count",
+   "cat": "Linguistic",
+   "mean_abs": 0.2976926565170288,
+   "mean_phish": 0.25985509157180786,
+   "mean_legit": 0.041850216686725616
+  },
+  {
+   "rank": 13,
+   "feature": "body_entropy",
+   "cat": "Linguistic",
+   "mean_abs": 0.2778478264808655,
+   "mean_phish": 0.09673555195331573,
+   "mean_legit": -0.07297182083129883
+  },
+  {
+   "rank": 14,
+   "feature": "question_count",
+   "cat": "Content-based",
+   "mean_abs": 0.2616998553276062,
+   "mean_phish": 0.16925564408302307,
+   "mean_legit": 0.006349633447825909
+  },
+  {
+   "rank": 15,
+   "feature": "sender_domain_entropy",
+   "cat": "Header-based",
+   "mean_abs": 0.2594777047634125,
+   "mean_phish": 0.16816942393779755,
+   "mean_legit": -0.2606857717037201
+  }
+ ],
+ "cat_share": {
+  "Header-based": 0.5250557661056519,
+  "Content-based": 0.2298671454191208,
+  "URL-based": 0.051813457161188126,
+  "Linguistic": 0.19326375424861908
+ },
+ "top15_share": 0.863510251045227,
+ "n_test": 702,
+ "zero_features": [
+  "spf_pass",
+  "dkim_pass",
+  "dmarc_pass",
+  "sender_domain_digits",
+  "ip_based_url_count",
+  "suspicious_tld_count",
+  "url_at_symbol_count"
+ ],
+ "interactions": [
+  {
+   "pair": [
+    "received_hops",
+    "has_return_path"
+   ],
+   "mean_abs": 0.9267572164535522,
+   "mean_signed": -0.4646848142147064
+  },
+  {
+   "pair": [
+    "has_display_name",
+    "has_return_path"
+   ],
+   "mean_abs": 0.6349069476127625,
+   "mean_signed": -0.579256534576416
+  },
+  {
+   "pair": [
+    "received_hops",
+    "html_tag_density"
+   ],
+   "mean_abs": 0.6195241212844849,
+   "mean_signed": 0.34641245007514954
+  },
+  {
+   "pair": [
+    "received_hops",
+    "has_display_name"
+   ],
+   "mean_abs": 0.3442145586013794,
+   "mean_signed": -0.1668899804353714
+  },
+  {
+   "pair": [
+    "has_return_path",
+    "html_tag_density"
+   ],
+   "mean_abs": 0.3102738559246063,
+   "mean_signed": 0.13507816195487976
+  }
+ ],
+ "examples": [
+  {
+   "test_idx": 77,
+   "dataset_row": 6136,
+   "y": 1,
+   "p": 0.9997074007987976,
+   "logodds": 8.136616706848145,
+   "top": [
+    {
+     "feature": "has_return_path",
+     "value": 1.0,
+     "shap": 1.6664997339248657
+    },
+    {
+     "feature": "html_tag_density",
+     "value": 0.8364,
+     "shap": 1.2115304470062256
+    },
+    {
+     "feature": "has_display_name",
+     "value": 1.0,
+     "shap": 0.9128134250640869
+    },
+    {
+     "feature": "second_person_pronoun_count",
+     "value": 16.0,
+     "shap": 0.8765267729759216
+    },
+    {
+     "feature": "account_term_count",
+     "value": 1.0,
+     "shap": 0.5205962061882019
+    },
+    {
+     "feature": "received_hops",
+     "value": 4.0,
+     "shap": 0.51368647813797
+    },
+    {
+     "feature": "has_x_mailer",
+     "value": 1.0,
+     "shap": 0.4662858247756958
+    }
+   ],
+   "source": "phishingMails"
+  },
+  {
+   "test_idx": 297,
+   "dataset_row": 11969,
+   "y": 1,
+   "p": 0.8894569277763367,
+   "logodds": 2.0852067470550537,
+   "top": [
+    {
+     "feature": "received_hops",
+     "value": 0.0,
+     "shap": 3.0028395652770996
+    },
+    {
+     "feature": "has_return_path",
+     "value": 1.0,
+     "shap": 2.1683757305145264
+    },
+    {
+     "feature": "has_display_name",
+     "value": 0.0,
+     "shap": -1.061853051185608
+    },
+    {
+     "feature": "has_x_mailer",
+     "value": 1.0,
+     "shap": 0.9895608425140381
+    },
+    {
+     "feature": "second_person_pronoun_count",
+     "value": 2.0,
+     "shap": -0.8640495538711548
+    },
+    {
+     "feature": "html_tag_density",
+     "value": 0.0,
+     "shap": -0.8590941429138184
+    },
+    {
+     "feature": "sender_domain_length",
+     "value": 18.0,
+     "shap": -0.7460077404975891
+    }
+   ],
+   "source": "phishingMails"
+  },
+  {
+   "test_idx": 157,
+   "dataset_row": 5780,
+   "y": 0,
+   "p": 0.04398542270064354,
+   "logodds": -3.0789146423339844,
+   "top": [
+    {
+     "feature": "sentence_count",
+     "value": 407.0,
+     "shap": -1.2594962120056152
+    },
+    {
+     "feature": "exclamation_count",
+     "value": 14.0,
+     "shap": -1.1134719848632812
+    },
+    {
+     "feature": "url_count",
+     "value": 27.0,
+     "shap": -0.913442075252533
+    },
+    {
+     "feature": "question_count",
+     "value": 50.0,
+     "shap": -0.8557997941970825
+    },
+    {
+     "feature": "http_url_count",
+     "value": 27.0,
+     "shap": -0.8487067222595215
+    },
+    {
+     "feature": "has_return_path",
+     "value": 1.0,
+     "shap": 0.8399373888969421
+    },
+    {
+     "feature": "second_person_pronoun_count",
+     "value": 92.0,
+     "shap": 0.6992377042770386
+    }
+   ],
+   "source": "hard_ham"
+  }
+ ],
+ "errors": [
+  {
+   "test_idx": 367,
+   "dataset_row": 5787,
+   "y": 0,
+   "p": 0.763247549533844,
+   "logodds": 1.1705679893493652,
+   "top": [
+    {
+     "feature": "has_return_path",
+     "value": 1.0,
+     "shap": 1.7002089023590088
+    },
+    {
+     "feature": "has_display_name",
+     "value": 1.0,
+     "shap": 0.9379064440727234
+    },
+    {
+     "feature": "html_tag_density",
+     "value": 0.6145,
+     "shap": 0.918262243270874
+    },
+    {
+     "feature": "body_entropy",
+     "value": 5.2734,
+     "shap": -0.744395911693573
+    },
+    {
+     "feature": "sentence_count",
+     "value": 64.0,
+     "shap": -0.5525148510932922
+    },
+    {
+     "feature": "readability_score",
+     "value": 25.87,
+     "shap": -0.44718655943870544
+    },
+    {
+     "feature": "urgency_keyword_count",
+     "value": 1.0,
+     "shap": -0.3573613464832306
+    }
+   ],
+   "source": "hard_ham"
+  },
+  {
+   "test_idx": 545,
+   "dataset_row": 5802,
+   "y": 0,
+   "p": 0.7486744523048401,
+   "logodds": 1.0915545225143433,
+   "top": [
+    {
+     "feature": "has_return_path",
+     "value": 1.0,
+     "shap": 1.3833181858062744
+    },
+    {
+     "feature": "sentence_count",
+     "value": 88.0,
+     "shap": -1.1966851949691772
+    },
+    {
+     "feature": "html_tag_density",
+     "value": 0.0179,
+     "shap": -1.1119251251220703
+    },
+    {
+     "feature": "has_display_name",
+     "value": 1.0,
+     "shap": 1.0354278087615967
+    },
+    {
+     "feature": "account_term_count",
+     "value": 1.0,
+     "shap": 0.48574018478393555
+    },
+    {
+     "feature": "first_person_pronoun_count",
+     "value": 0.0,
+     "shap": -0.4763164818286896
+    },
+    {
+     "feature": "max_url_length",
+     "value": 20.0,
+     "shap": 0.4320191442966461
+    }
+   ],
+   "source": "hard_ham"
+  }
+ ],
+ "trees": {
+  "n_trees": 300,
+  "n_trees_used": 299,
+  "max_depth_param": 8,
+  "mean_depth": 6.016666666666667,
+  "mean_leaves": 15.586666666666666,
+  "mean_path": 4.211445559271646,
+  "roots": [
+   [
+    "has_return_path",
+    87
+   ],
+   [
+    "sender_domain_length",
+    29
+   ],
+   [
+    "has_display_name",
+    24
+   ]
+  ],
+  "second": [
+   [
+    "received_hops",
+    104
+   ],
+   [
+    "has_display_name",
+    44
+   ],
+   [
+    "first_person_pronoun_count",
+    44
+   ]
+  ],
+  "n_root_trees": 300,
+  "n_second": 511
+ }
+}

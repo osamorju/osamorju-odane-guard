@@ -1,0 +1,20 @@
+# Odane Guard back-end - Python 3.10+
+# pip install -r requirements.txt
+
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+python-multipart>=0.0.9
+
+scikit-learn>=1.4
+xgboost>=2.0
+shap>=0.45
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+matplotlib>=3.8          # Chapter 4 figures (train.py --figures)
+
+# optional
+scikit-optimize>=0.10    # Bayesian hyperparameter search (train.py --tune)
+pyjwt[crypto]>=2.8       # RS256 JWT authentication (ODANE_JWT_PUBLIC_KEY)
+# geoip2>=4.8            # MaxMind GeoIP2 geolocation (GEOIP_DB_PATH)

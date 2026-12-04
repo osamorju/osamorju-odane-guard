@@ -1,0 +1,48 @@
+No,Feature,Category,Definition
+1,spf_pass,Header-based,"1 if the Sender Policy Framework (SPF) check for the sending domain returned ""pass"", otherwise 0."
+2,dkim_pass,Header-based,"1 if a DomainKeys Identified Mail (DKIM) signature is present and verifies (""pass""), otherwise 0."
+3,dmarc_pass,Header-based,"1 if the DMARC evaluation for the From domain returned ""pass"", otherwise 0."
+4,reply_to_mismatch,Header-based,"1 if a Reply-To address is present and its domain differs from the From domain, otherwise 0."
+5,sender_free_provider,Header-based,"1 if the sender's domain belongs to a free webmail provider (e.g., gmail.com, outlook.com), otherwise 0."
+6,sender_domain_length,Header-based,Number of characters in the sender's domain.
+7,sender_domain_entropy,Header-based,"Shannon entropy (bits per character) of the sender's domain; high values indicate random-looking, algorithmically generated domains."
+8,sender_domain_digits,Header-based,Number of digit characters in the sender's domain.
+9,received_hops,Header-based,"Number of Received: headers, i.e., mail servers the message passed through."
+10,has_x_mailer,Header-based,"1 if an X-Mailer header identifying the sending client is present, otherwise 0."
+11,has_display_name,Header-based,"1 if the From header contains a display name in addition to the address, otherwise 0."
+12,has_return_path,Header-based,"1 if a Return-Path header is present, otherwise 0."
+13,body_length,Content-based,Number of characters in the cleaned message body.
+14,subject_length,Content-based,Number of characters in the subject line.
+15,word_count,Content-based,Number of word tokens in the body.
+16,has_html,Content-based,"1 if the message contains an HTML body part, otherwise 0."
+17,html_tag_density,Content-based,Number of HTML tags divided by body length (0 for plain-text messages).
+18,urgency_keyword_count,Content-based,"Occurrences of urgency or pressure terms from a fixed lexicon (e.g., ""urgent"", ""immediately"", ""act now"")."
+19,account_term_count,Content-based,"Occurrences of account and credential terms (e.g., ""account"", ""password"", ""login"", ""verify"")."
+20,currency_mentions,Content-based,"Number of currency symbols and payment terms (e.g., £, $, €, ""payment"", ""invoice"")."
+21,attachment_mentioned,Content-based,"1 if the body refers to an attachment (e.g., ""attached"", ""see attachment""), otherwise 0."
+22,exclamation_count,Content-based,Number of exclamation marks in the subject and body.
+23,question_count,Content-based,Number of question marks in the subject and body.
+24,url_count,URL-based,Total number of URLs in the message.
+25,unique_domain_count,URL-based,Number of distinct domains among those URLs.
+26,avg_url_length,URL-based,Mean URL length in characters.
+27,max_url_length,URL-based,Length in characters of the longest URL.
+28,ip_based_url_count,URL-based,Number of URLs whose host is a raw IP address rather than a domain name.
+29,suspicious_tld_count,URL-based,Number of URLs whose top-level domain is on a list of TLDs frequently abused for phishing.
+30,url_at_symbol_count,URL-based,"Number of URLs containing ""@"", which makes browsers ignore the text before it."
+31,https_url_count,URL-based,Number of URLs using the https scheme.
+32,http_url_count,URL-based,Number of URLs using the unencrypted http scheme.
+33,avg_domain_entropy,URL-based,Mean Shannon entropy of the domains of all URLs.
+34,url_special_char_density,URL-based,"Proportion of non-alphanumeric characters (e.g., -, _, %, =, ~) among all URL characters."
+35,url_shortener_count,URL-based,"Number of URLs pointing to a known link-shortening service (e.g., bit.ly)."
+36,url_dense_flag,URL-based,"1 if the number of URLs relative to message length exceeds a fixed density threshold, otherwise 0."
+37,max_subdomain_depth,URL-based,Largest number of subdomain levels in any URL host.
+38,readability_score,Linguistic,Flesch-Kincaid readability score of the body text.
+39,type_token_ratio,Linguistic,Number of distinct words divided by the total number of words (lexical diversity).
+40,avg_word_length,Linguistic,Mean word length in characters.
+41,sentence_count,Linguistic,Number of sentences in the body.
+42,caps_word_ratio,Linguistic,Proportion of words written entirely in capital letters.
+43,first_person_pronoun_count,Linguistic,"Occurrences of first-person pronouns (I, me, my, we, us, our)."
+44,second_person_pronoun_count,Linguistic,"Occurrences of second-person pronouns (you, your, yours)."
+45,long_token_density,Linguistic,"Proportion of tokens longer than a fixed length (e.g., encoded strings or long identifiers)."
+46,body_entropy,Linguistic,Shannon entropy of the character distribution of the body text.
+47,negative_sentiment_term_count,Linguistic,"Occurrences of negative or threat-related terms (e.g., ""suspended"", ""unauthorised"", ""locked"")."

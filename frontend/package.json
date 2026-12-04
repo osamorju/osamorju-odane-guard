@@ -1,0 +1,16 @@
+{
+  "name": "odane-guard-frontend",
+  "version": "2.0.0",
+  "description": "Odane Guard — Outlook Add-in + Admin Dashboard frontend",
+  "author": "Jude Osamor, Glasgow Caledonian University",
+  "private": true,
+  "scripts": {
+    "start":   "node server.js",
+    "certs":   "npx office-addin-dev-certs install",
+    "validate": "npx office-addin-manifest validate outlook-addin/manifest.xml"
+  },
+  "devDependencies": {
+    "office-addin-dev-certs":  "^1.8.0",
+    "office-addin-manifest":   "^0.6.0"
+  }
+}
