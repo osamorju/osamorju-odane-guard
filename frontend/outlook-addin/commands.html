@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8"/>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <script>
+    /* Function commands (ribbon buttons that run without opening a pane). */
+    Office.onReady(() => {});
+
+    /** Quick-scan without opening the task pane — fires notification only. */
+    function quickScan(event) {
+      const item = Office.context.mailbox.item;
+      if (!item) { event.completed(); return; }
+
+      item.body.getAsync(Office.CoercionType.Text, async result => {
+        try {
+          const body = result.value || '';
+          const res  = await fetch('http://localhost:8000/api/v1/scan', {
+            method:  'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body:    JSON.stringify({
+              subject:      item.subject || '',
+              body,
+              sender:       item.from?.emailAddress || '',
+              include_shap: false,
+            }),
+          });
+          const data = await res.json();
+          const msg  = data.label === 'PHISHING'
+            ? `⚠ PHISHING detected (score: ${data.phishing_prob.toFixed(3)}). Action: ${data.action}.`
+            : `✓ Email appears legitimate (score: ${data.phishing_prob.toFixed(3)}).`;
+
+          Office.context.mailbox.item.notificationMessages.addAsync('scan', {
+            type:    data.label === 'PHISHING'
+                       ? Office.MailboxEnums.ItemNotificationMessageType.ErrorMessage
+                       : Office.MailboxEnums.ItemNotificationMessageType.InformationalMessage,
+            message: msg,
+            icon:    'Icon.16x16',
+            persistent: false,
+          });
+        } catch (err) {
+          Office.context.mailbox.item.notificationMessages.addAsync('scan', {
+            type:    Office.MailboxEnums.ItemNotificationMessageType.ErrorMessage,
+            message: 'Odane Guard: Could not reach detection API.',
+            icon:    'Icon.16x16',
+            persistent: false,
+          });
+        } finally {
+          event.completed();
+        }
+      });
+    }
+
+    /* Register functions for manifest FunctionFile references */
+    if (typeof Office.actions !== 'undefined') {
+      Office.actions.associate('quickScan', quickScan);
+    }
+  </script>
+</head>
+<body></body>
+</html>

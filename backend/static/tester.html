@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Odane Guard — Live Tester</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ── Calibri font — with system fallbacks ── */
+:root{
+  --font: Calibri, 'Calibri', 'Gill Sans MT', 'Gill Sans', 'Trebuchet MS', sans-serif;
+  --mono: 'JetBrains Mono', 'Consolas', monospace;
+
+  --blue:   #5585c2;
+  --blue-l: #6a9dd4;
+  --blue-p: #9cc3e8;
+  --bg:     #18304f;
+  --s1:     #1e3a5c;
+  --s2:     #28517e;
+  --s3:     #1a3454;
+  --glass:  rgba(35,66,105,.65);
+  --border: #24406a;
+  --b2:     #2c5490;
+
+  --text: #ffffff;
+  --t2:   #e4eefc;
+  --t3:   #bcd5f2;
+  --t4:   #8fb4dd;
+
+  --red:   #e8210a;
+  --red2:  #ff3b2e;
+  --red3:  #ff7b72;
+  --amber: #d4820a;
+  --amb2:  #ffb830;
+  --green: #0d7c3d;
+  --grn2:  #2ecc71;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:var(--font);font-size:14px;
+  min-height:100vh;-webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 10% 20%, rgba(85,133,194,.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 80%, rgba(13,124,61,.06) 0%, transparent 60%);
+}
+
+/* ═══ HEADER ═══ */
+.hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 28px;
+  background:rgba(24,48,79,.85);
+  border-bottom:1px solid rgba(26,48,85,.8);
+  backdrop-filter:blur(20px);
+  position:sticky;top:0;z-index:100;
+}
+.hdr-brand{display:flex;align-items:center;gap:13px}
+.logo{
+  width:40px;height:40px;
+  background:linear-gradient(135deg,rgba(85,133,194,.4),rgba(106,157,212,.2));
+  border:1.5px solid rgba(106,157,212,.55);border-radius:11px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--blue-p);box-shadow:0 0 24px rgba(85,133,194,.3);
+}
+.hdr-title{font-size:18px;font-weight:700;color:#fff;letter-spacing:-.2px}
+.hdr-title em{color:var(--blue-p);font-style:normal}
+.hdr-sub{font-size:11px;color:var(--t3);margin-top:1px;font-family:var(--mono)}
+.live-pill{
+  display:flex;align-items:center;gap:7px;
+  font-size:11px;font-weight:600;font-family:var(--mono);
+  background:rgba(46,204,113,.1);color:var(--grn2);
+  border:1px solid rgba(46,204,113,.25);
+  padding:7px 15px;border-radius:20px;
+}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--grn2);animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ═══ TABS ═══ */
+.tabs{
+  display:flex;background:rgba(21,42,68,.9);
+  border-bottom:1px solid rgba(26,48,85,.7);
+  padding:0 28px;backdrop-filter:blur(12px);
+}
+.tab{
+  padding:12px 22px;font-size:13.5px;font-weight:600;
+  color:var(--t3);cursor:pointer;border:none;background:none;
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+  transition:color .15s,border-color .15s;font-family:var(--font);
+}
+.tab:hover{color:var(--blue-p)}
+.tab.on{color:var(--text);border-bottom-color:var(--blue-l);font-weight:700}
+
+/* ═══ PAGE WRAPPER ═══ */
+.page{max-width:1400px;margin:0 auto;padding:20px 24px}
+.panel{display:none}.panel.on{display:block}
+
+/* ═══ BENTO GRID — main 2-column layout ═══ */
+.bento{display:grid;grid-template-columns:420px 1fr;gap:16px;align-items:start}
+@media(max-width:900px){.bento{grid-template-columns:1fr}}
+
+/* ═══ GLASS CARD ═══ */
+.gcard{
+  background:var(--glass);
+  border:1px solid rgba(26,48,85,.9);
+  border-radius:18px;padding:20px;
+  backdrop-filter:blur(20px);
+  box-shadow:0 4px 32px rgba(0,0,0,.35);
+  transition:box-shadow .2s;
+}
+.gcard:hover{box-shadow:0 6px 40px rgba(0,0,0,.45)}
+
+/* ═══ FORM ═══ */
+.fl{font-size:11.5px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;display:block}
+.fi{
+  width:100%;background:rgba(9,20,34,.8);
+  border:1px solid var(--b2);border-radius:10px;
+  color:var(--text);padding:11px 14px;
+  font-family:var(--font);font-size:14px;font-weight:400;
+  line-height:1.5;transition:border-color .15s,box-shadow .15s;resize:vertical;
+}
+.fi:focus{outline:none;border-color:var(--blue-l);box-shadow:0 0 0 3px rgba(85,133,194,.2)}
+.fi::placeholder{color:var(--t4)}
+.fg{margin-bottom:14px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.chks{display:flex;gap:20px;margin-bottom:14px;flex-wrap:wrap}
+.chk{display:flex;align-items:center;gap:7px;font-size:13.5px;color:var(--t2);cursor:pointer;font-weight:500}
+.chk input{width:15px;height:15px;accent-color:var(--blue-l)}
+
+/* ═══ SCAN BUTTON ═══ */
+.sbtn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;padding:13px;
+  background:linear-gradient(135deg,var(--blue-d,#3a5f8f),var(--blue),#6a9dd4);
+  color:#fff;border:none;border-radius:12px;
+  font-family:var(--font);font-size:15px;font-weight:700;
+  cursor:pointer;transition:all .2s;letter-spacing:-.1px;
+  box-shadow:0 4px 20px rgba(85,133,194,.4);
+}
+.sbtn:hover{box-shadow:0 6px 30px rgba(85,133,194,.6);transform:translateY(-1px)}
+.sbtn:active{transform:translateY(0)}
+.sbtn:disabled{background:var(--s2);color:var(--t4);cursor:default;box-shadow:none;transform:none}
+
+/* ═══ CHIPS ═══ */
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip-label{font-size:11px;font-weight:700;letter-spacing:.04em;margin-bottom:6px}
+.chip{
+  font-size:12px;font-weight:600;padding:5px 12px;border-radius:8px;
+  cursor:pointer;border:1px solid;transition:all .15s;font-family:var(--font);
+}
+.chip:hover{transform:translateY(-1px)}
+.chip-ph{background:rgba(232,33,10,.12);border-color:rgba(255,59,46,.5);color:var(--red2);text-shadow:0 0 10px rgba(255,59,46,.3)}
+.chip-ok{background:rgba(85,133,194,.14);border-color:rgba(106,157,212,.38);color:var(--blue-p)}
+.divider{border:none;border-top:1px solid rgba(26,48,85,.7);margin:16px 0}
+
+/* ═══ SECTION TITLE ═══ */
+.stitle{font-size:11px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid rgba(26,48,85,.7)}
+
+/* ═══ VERDICT CARD ═══ */
+.verdict{
+  border-radius:14px;padding:18px;border:1.5px solid;
+  margin-bottom:14px;position:relative;overflow:hidden;
+}
+.verdict::before{content:'';position:absolute;inset:0;pointer-events:none}
+.vph{background:linear-gradient(135deg,rgba(232,33,10,.1),rgba(120,5,5,.07));border-color:rgba(255,59,46,.5)}
+.vph::before{background:radial-gradient(ellipse at top left,rgba(255,59,46,.15),transparent 60%)}
+.vok{background:linear-gradient(135deg,rgba(13,124,61,.09),rgba(5,60,28,.06));border-color:rgba(46,204,113,.38)}
+.vun{background:linear-gradient(135deg,rgba(212,130,10,.08),rgba(100,60,5,.05));border-color:rgba(255,184,48,.35)}
+.v-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;position:relative}
+.v-label{font-size:22px;font-weight:800;letter-spacing:-.3px;margin-bottom:4px}
+.v-sub{font-size:12px;color:var(--t2);font-family:var(--mono);margin-bottom:10px}
+.v-score{font-size:42px;font-weight:800;font-family:var(--mono);flex-shrink:0;line-height:1;letter-spacing:-1px}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;font-family:var(--mono)}
+.p-block{background:rgba(232,33,10,.22);color:var(--red2);border:1.5px solid rgba(255,59,46,.55);box-shadow:0 0 14px rgba(255,59,46,.2);text-shadow:0 0 8px rgba(255,59,46,.5)}
+.p-quar{background:rgba(212,130,10,.18);color:var(--amb2);border:1px solid rgba(255,184,48,.4)}
+.p-rev{background:rgba(85,133,194,.2);color:var(--blue-p);border:1px solid rgba(106,157,212,.4)}
+.p-allow{background:rgba(13,124,61,.18);color:var(--grn2);border:1px solid rgba(46,204,113,.35)}
+
+/* ═══ METRIC GRID ═══ */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.mcard{background:rgba(9,20,34,.7);border:1px solid rgba(26,48,85,.8);border-radius:10px;padding:10px 12px}
+.mc-l{font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px}
+.mc-v{font-size:16px;font-weight:700;font-family:var(--mono);color:var(--text)}
+
+/* ═══ MINI BARS ═══ */
+.mbar{display:flex;align-items:center;gap:10px;margin:6px 0}
+.mb-n{font-size:12px;color:var(--t2);width:145px;flex-shrink:0;font-weight:500}
+.mb-n.pr{color:var(--blue-p);font-weight:700}
+.mb-t{flex:1;height:5px;background:var(--s2);border-radius:3px;overflow:hidden}
+.mb-f{height:100%;border-radius:3px;transition:width .7s cubic-bezier(.4,0,.2,1)}
+.mb-v{font-size:12px;font-family:var(--mono);width:46px;text-align:right;font-weight:600}
+
+/* ═══ SHAP ROWS ═══ */
+.srow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(26,48,85,.5)}
+.srow:last-child{border-bottom:none}
+.sdot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.sf{flex:1;font-size:11px;font-family:var(--mono);color:var(--t2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr{font-size:10.5px;color:var(--t3);width:44px;text-align:right;flex-shrink:0;font-family:var(--mono)}
+.sbw{width:72px;flex-shrink:0}
+.sbb{height:4px;background:var(--s2);border-radius:2px;overflow:hidden}
+.sbf{height:100%;border-radius:2px}
+.sv{font-size:11px;font-family:var(--mono);width:50px;text-align:right;flex-shrink:0;font-weight:600}
+
+/* ═══ INDICATORS ═══ */
+.inds{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.ind{font-size:12px;font-weight:600;padding:5px 11px;border-radius:7px;font-family:var(--mono)}
+.i-bad{background:rgba(232,33,10,.13);color:var(--red2);border:1px solid rgba(255,59,46,.45);text-shadow:0 0 8px rgba(255,59,46,.3)}
+.i-ok{background:rgba(13,124,61,.1);color:var(--grn2);border:1px solid rgba(46,204,113,.28)}
+.i-warn{background:rgba(212,130,10,.1);color:var(--amb2);border:1px solid rgba(255,184,48,.3)}
+
+/* ═══ FEATURE GRID ═══ */
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px}
+.fi2{min-width:0;display:flex;justify-content:space-between;font-size:11px;padding:5px 9px;background:rgba(9,20,34,.6);border-radius:6px;border:1px solid rgba(26,48,85,.7)}
+.fn{color:var(--t2);font-family:var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.fv{color:var(--text);font-family:var(--mono);font-weight:600;margin-left:6px;flex-shrink:0}
+
+/* ═══ URL FEATURE CARDS ═══ */
+.ufg{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.ufc{background:rgba(9,20,34,.7);border:1px solid rgba(26,48,85,.8);border-radius:9px;padding:9px 11px}
+.ufl{font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+.ufv{font-size:13px;font-weight:600;font-family:var(--mono);color:var(--text)}
+
+/* ═══════════════════════════════════════════
+   RIGHT PANEL — Screenshot + IP info
+   ═══════════════════════════════════════════ */
+.right-panel{display:flex;flex-direction:column;gap:14px;position:sticky;top:82px}
+
+/* ── IP INFO CARD ── */
+.ip-card{background:var(--glass);border:1px solid rgba(26,48,85,.9);border-radius:18px;padding:18px;backdrop-filter:blur(20px)}
+.ip-row{display:flex;align-items:center;gap:14px}
+.ip-flag{font-size:36px;line-height:1;flex-shrink:0}
+.ip-main{flex:1;min-width:0}
+.ip-address{font-size:18px;font-weight:700;font-family:var(--mono);color:var(--text);letter-spacing:-.5px}
+.ip-country{font-size:13px;color:var(--t2);margin-top:2px;font-weight:500}
+.ip-meta{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+.ip-meta-item{background:rgba(9,20,34,.7);border:1px solid rgba(26,48,85,.7);border-radius:8px;padding:8px 10px}
+.ip-meta-l{font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:2px}
+.ip-meta-v{font-size:12.5px;font-weight:600;font-family:var(--mono);color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ip-loading{display:flex;align-items:center;gap:10px;color:var(--t3);font-size:13px;font-family:var(--mono)}
+
+/* ── BROWSER CHROME ── */
+.browser{background:rgba(85,133,194,.10);border:1px solid rgba(85,133,194,.45);border-radius:16px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.35)}
+.bc-top{background:rgba(85,133,194,.16);padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(85,133,194,.3)}
+.bc-dots{display:flex;gap:6px}
+.bc-dot{width:11px;height:11px;border-radius:50%}
+.bc-bar{
+  flex:1;background:rgba(255,255,255,.1);border:1px solid rgba(85,133,194,.55);
+  border-radius:8px;padding:6px 12px;display:flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:12px;color:var(--t2);min-width:0;cursor:pointer;
+  transition:border-color .15s;
+}
+.bc-bar:hover{border-color:var(--blue-l)}
+.bc-url{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.bc-act{background:none;border:none;color:var(--t3);cursor:pointer;padding:3px;border-radius:5px;transition:color .15s}
+.bc-act:hover{color:var(--blue-p)}
+
+/* THE SCREENSHOT AREA — white background so sites show clearly */
+.bc-body{position:relative;overflow:hidden;background:#fff;min-height:400px}
+.bc-loading{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:14px;
+  background:linear-gradient(135deg,#f0f4f8,#e8eef5);
+}
+.bc-loading-txt{font-size:13px;color:#555;font-family:var(--mono)}
+.bc-loading-src{font-size:11px;color:#999;font-family:var(--mono)}
+
+#site-ss{width:100%;display:none;object-fit:cover;object-position:top center}
+
+.bc-error{
+  position:absolute;inset:0;display:none;flex-direction:column;
+  align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(135deg,#f5f7fa,#eef1f5);
+  color:#666;font-size:13px;text-align:center;padding:24px;
+}
+.bc-error-ico{font-size:40px;opacity:.35;margin-bottom:4px}
+.bc-error-t{font-size:14px;font-weight:700;color:#444;font-family:var(--font)}
+.bc-error-s{font-size:12px;color:#888;max-width:280px;line-height:1.6}
+.bc-open{
+  font-size:13px;font-weight:600;color:var(--blue);font-family:var(--font);
+  text-decoration:none;border:1.5px solid rgba(85,133,194,.4);
+  padding:7px 18px;border-radius:8px;margin-top:6px;display:inline-flex;align-items:center;gap:6px;
+  transition:all .15s;
+}
+.bc-open:hover{background:rgba(85,133,194,.08);border-color:var(--blue-l)}
+
+/* Threat / safe overlays */
+.threat-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:10;pointer-events:none}
+.threat-bg{position:absolute;inset:0;background:rgba(100,8,5,.65);backdrop-filter:blur(6px)}
+.threat-box{
+  position:relative;background:rgba(8,2,2,.97);border:2px solid var(--red2);
+  border-radius:16px;padding:22px 30px;text-align:center;max-width:320px;
+  box-shadow:0 0 50px rgba(255,59,46,.4);pointer-events:all;
+  animation:threatPulse 2.5s ease-in-out infinite;
+}
+@keyframes threatPulse{0%,100%{box-shadow:0 0 50px rgba(255,59,46,.4)}50%{box-shadow:0 0 80px rgba(255,59,46,.6)}}
+.threat-ico{font-size:38px;margin-bottom:8px;line-height:1}
+.threat-t{font-size:18px;font-weight:800;color:var(--red2);margin-bottom:5px;text-shadow:0 0 20px rgba(255,59,46,.5)}
+.threat-s{font-size:12px;color:var(--red3);font-family:var(--mono);line-height:1.6}
+.threat-sc{
+  margin-top:10px;display:inline-block;font-size:13px;font-weight:700;
+  font-family:var(--mono);color:var(--red2);background:rgba(232,33,10,.2);
+  border:1.5px solid rgba(255,59,46,.55);padding:4px 14px;border-radius:20px;
+  box-shadow:0 0 12px rgba(255,59,46,.25);
+}
+.safe-badge{
+  position:absolute;top:12px;right:12px;z-index:5;
+  background:rgba(3,18,8,.9);border:1.5px solid rgba(46,204,113,.5);
+  border-radius:9px;padding:7px 13px;display:flex;align-items:center;gap:6px;
+  box-shadow:0 0 18px rgba(46,204,113,.2);
+}
+.safe-badge-t{font-size:12px;font-weight:700;color:var(--grn2);font-family:var(--mono)}
+.bc-footer{
+  background:rgba(85,133,194,.16);border-top:1px solid rgba(85,133,194,.3);
+  padding:8px 14px;display:flex;align-items:center;justify-content:space-between;
+  font-size:11px;font-family:var(--mono);color:var(--t4);
+}
+
+/* ═══ SPINNER ═══ */
+.spin-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;padding:50px}
+.spin-msg{font-size:13px;color:var(--t2);font-family:var(--mono)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin .9s linear infinite;transform-origin:50% 50%}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.up{animation:fadeUp .35s ease}
+
+/* ═══ URL FETCH STATUS BADGE ═══ */
+.fetch-status{
+  display:flex;align-items:center;gap:8px;padding:10px 14px;
+  background:rgba(9,20,34,.7);border:1px solid rgba(26,48,85,.7);
+  border-radius:10px;font-size:12px;font-family:var(--mono);color:var(--t2);
+  margin-bottom:12px;
+}
+.fs-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;animation:blink 1.2s ease-in-out infinite}
+
+/* ═══ EMPTY RIGHT ═══ */
+.right-empty{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:320px;text-align:center;gap:12px;color:var(--t4);
+  border:1px dashed rgba(26,48,85,.5);border-radius:18px;padding:32px;
+}
+.right-empty-ico{font-size:48px;opacity:.2;margin-bottom:4px}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header class="hdr">
+  <div class="hdr-brand">
+    <div class="logo">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+        <path d="M11 2L3 6v5c0 4.42 3.41 8.56 8 9.54C16.59 19.56 20 15.42 20 11V6L11 2z" fill="currentColor" opacity=".22"/>
+        <path d="M11 2L3 6v5c0 4.42 3.41 8.56 8 9.54C16.59 19.56 20 15.42 20 11V6L11 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M8 11l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div>
+      <div class="hdr-title">Odane Guard <em>—</em> Live Tester</div>
+      <div class="hdr-sub">47 features · calibrated XGBoost · SHAP · live site screenshot · DNS &amp; IP geolocation</div>
+    </div>
+  </div>
+  <div class="live-pill"><div class="live-dot"></div>CHECKING API…</div>
+</header>
+
+<!-- ═══ TABS ═══ -->
+<div class="tabs">
+  <button class="tab on" onclick="switchTab('email',this)">📧  Email scanner</button>
+  <button class="tab" onclick="switchTab('url',this)">🔗  URL scanner</button>
+</div>
+
+<div class="page">
+
+  <!-- ════════ EMAIL ════════ -->
+  <div class="panel on" id="panel-email">
+    <div class="bento">
+
+      <!-- LEFT: form -->
+      <div>
+        <div class="gcard">
+          <div class="chip-label" style="color:var(--red2)">Phishing samples</div>
+          <div class="chip-row" style="margin-bottom:14px">
+            <button class="chip chip-ph" onclick="loadEx('ph1')">PayPal suspended</button>
+            <button class="chip chip-ph" onclick="loadEx('ph2')">Lloyds verify</button>
+            <button class="chip chip-ph" onclick="loadEx('ph3')">Amazon held</button>
+            <button class="chip chip-ph" onclick="loadEx('ph4')">IT reset</button>
+          </div>
+          <div class="chip-label" style="color:var(--blue-p)">Legitimate samples</div>
+          <div class="chip-row">
+            <button class="chip chip-ok" onclick="loadEx('ok1')">Barclays HR</button>
+            <button class="chip chip-ok" onclick="loadEx('ok2')">BBC newsletter</button>
+            <button class="chip chip-ok" onclick="loadEx('ok3')">GCU meeting</button>
+          </div>
+          <div class="divider"></div>
+          <div class="frow">
+            <div><label class="fl">From</label><input class="fi" id="ef" placeholder="sender@domain.com"/></div>
+            <div><label class="fl">Subject</label><input class="fi" id="es" placeholder="Email subject"/></div>
+          </div>
+          <div class="fg"><label class="fl">Body</label><textarea class="fi" id="eb" rows="7" placeholder="Paste full email body here…"></textarea></div>
+          <div class="fg">
+            <label class="fl">Authentication results (added to the test message header)</label>
+            <div class="chks">
+              <label class="chk"><input type="checkbox" id="cspf"> SPF pass</label>
+              <label class="chk"><input type="checkbox" id="cdkim"> DKIM pass</label>
+              <label class="chk"><input type="checkbox" id="cdmarc"> DMARC pass</label>
+            </div>
+          </div>
+          <button class="sbtn" id="e-btn" onclick="runEmailScan()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            Analyse Email
+          </button>
+        </div>
+        <div id="email-left-result"></div>
+      </div>
+
+      <!-- RIGHT: results -->
+      <div class="right-panel" id="email-right">
+        <div class="right-empty">
+          <div class="right-empty-ico">✉️</div>
+          <div style="font-size:14px;font-weight:600;color:var(--t3)">Analysis results appear here</div>
+          <div style="font-size:12px;color:var(--t4)">Select a sample or paste an email, then click Analyse</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════════ URL ════════ -->
+  <div class="panel" id="panel-url">
+    <div class="bento">
+
+      <!-- LEFT: form + result -->
+      <div>
+        <div class="gcard">
+          <div class="chip-label" style="color:var(--red2)">Suspicious URLs</div>
+          <div class="chip-row" style="margin-bottom:14px">
+            <button class="chip chip-ph" onclick="setURL('http://paypa1-account-restore.verify-now.xyz/secure/login?token=A3F9x')">Fake PayPal</button>
+            <button class="chip chip-ph" onclick="setURL('http://185.220.101.47/amazon/login.php')">Raw IP</button>
+            <button class="chip chip-ph" onclick="setURL('http://bit.ly/3xK9mNp')">Shortener</button>
+            <button class="chip chip-ph" onclick="setURL('http://lloyds-secure-verify.click/auth/verify?user=12345')">Susp. TLD</button>
+          </div>
+          <div class="chip-label" style="color:var(--blue-p)">Legitimate URLs</div>
+          <div class="chip-row">
+            <button class="chip chip-ok" onclick="setURL('https://www.google.com')">Google</button>
+            <button class="chip chip-ok" onclick="setURL('https://www.bbc.co.uk/news')">BBC</button>
+            <button class="chip chip-ok" onclick="setURL('https://gcu.ac.uk')">GCU</button>
+            <button class="chip chip-ok" onclick="setURL('https://www.microsoft.com/en-gb')">Microsoft</button>
+            <button class="chip chip-ok" onclick="setURL('https://anthropic.com')">Anthropic</button>
+          </div>
+          <div class="divider"></div>
+          <div class="fg"><label class="fl">URL to analyse</label>
+            <input class="fi" id="url-in" placeholder="Paste any URL — e.g. https://google.com" style="font-family:var(--mono);font-size:13px"/>
+          </div>
+          <button class="sbtn" id="url-btn" onclick="runURLScan()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            Analyse URL
+          </button>
+        </div>
+        <div id="url-left-result"></div>
+      </div>
+
+      <!-- RIGHT: screenshot + IP -->
+      <div class="right-panel" id="url-right">
+        <div class="right-empty" id="url-right-empty">
+          <div class="right-empty-ico">🌐</div>
+          <div style="font-size:14px;font-weight:600;color:var(--t3)">Live site preview</div>
+          <div style="font-size:12px;color:var(--t4)">Scan a URL to see its structure, DNS, certificate, location and a screenshot</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+<!-- In-browser engine: JavaScript port of the back-end (features, scoring, SHAP, URL rules) -->
+<script id="odane-engine">
+/* ════════════════════════════════════════════════════════════════════════
+   Odane Guard - in-browser engine
+   A faithful JavaScript port of the back-end:
+     * EmailFeatureExtractor (models/feature_extractor.py)  - the 47 features
+     * OdaneGuardPredictor scoring (models/predictor.py)     - scaler, XGBoost,
+       Platt calibration, threshold, confidence, action, severity,
+       advisory reference models and TreeSHAP explanations
+     * structural URL rules (models/url_analyser.py)
+   It scores with the model exported by tools/build_standalone_tester.py from
+   the trained back-end, so in-browser results equal the API's. Without an
+   exported model it computes features only and never invents a model score.
+   ════════════════════════════════════════════════════════════════════════ */
+(function (root) {
+  'use strict';
+
+  // ── Lexicons: identical to backend/config.py ──────────────────────────────
+  const URGENT_KEYWORDS = ['urgent', 'immediately', 'act now', 'expires', 'suspended',
+    'verify', 'confirm', 'update', 'alert', 'warning', 'limited time',
+    'click here', 'login', 'account', 'password', 'security'];
+  const SUSPICIOUS_TLDS = ['.xyz', '.top', '.click', '.loan', '.work', '.gq', '.ml',
+    '.cf', '.ga', '.tk', '.pw', '.cc', '.biz'];
+  const FREE_EMAIL_PROVIDERS = ['gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com',
+    'aol.com', 'protonmail.com', 'mail.com'];
+  const URL_SHORTENERS = ['bit.ly', 'tinyurl', 'goo.gl', 'ow.ly', 't.co',
+    'buff.ly', 'is.gd', 'short.link', 'rebrand.ly'];
+  const NEGATIVE_TERMS = ['suspended', 'terminated', 'blocked', 'illegal', 'fraud',
+    'unauthorized', 'detected', 'threat', 'violated', 'compromised'];
+  const ACCOUNT_TERMS = ['account', 'password', 'login', 'username', 'credentials', 'sign in', 'log in'];
+
+  const PHISHING_THRESHOLD = 0.52, CONF_HIGH = 0.85, CONF_MEDIUM = 0.65, QUARANTINE_THRESH = 0.65;
+  const SEVERITY_LEVELS = [['CRITICAL', 0.90], ['HIGH', 0.75], ['MEDIUM', PHISHING_THRESHOLD], ['LOW', 0.35], ['INFORMATIONAL', 0]];
+
+  const FEATURE_NAMES = ['spf_pass', 'dkim_pass', 'dmarc_pass', 'reply_to_mismatch', 'sender_free_provider',
+    'sender_domain_length', 'received_hops', 'has_x_mailer', 'sender_domain_entropy', 'has_display_name',
+    'sender_domain_digits', 'has_return_path', 'body_length', 'subject_length', 'urgency_keyword_count',
+    'has_html', 'exclamation_count', 'question_count', 'currency_mentions', 'account_term_count',
+    'html_tag_density', 'word_count', 'attachment_mentioned', 'url_count', 'unique_domain_count',
+    'avg_url_length', 'max_url_length', 'ip_based_url_count', 'suspicious_tld_count', 'url_at_symbol_count',
+    'https_url_count', 'http_url_count', 'avg_domain_entropy', 'url_special_char_density', 'url_shortener_count',
+    'url_dense_flag', 'max_subdomain_depth', 'readability_score', 'type_token_ratio', 'avg_word_length',
+    'sentence_count', 'caps_word_ratio', 'first_person_pronoun_count', 'second_person_pronoun_count',
+    'long_token_density', 'body_entropy', 'negative_sentiment_term_count'];
+
+  // ── Python-compatible string helpers (code points, Unicode classes) ───────
+  const cp = s => Array.from(s || '');
+  const plen = s => cp(s).length;
+  const W = '[\\p{L}\\p{N}_]';                       // Python's Unicode \w
+  const WORDS = new RegExp(W + '+', 'gu');           // \b\w+\b
+  const isAlnum = c => /[\p{L}\p{N}]/u.test(c);
+  const isSpace = c => /\s/u.test(c);
+  const count = (hay, needle) => needle ? hay.split(needle).length - 1 : 0;
+  const pyRound = (x, n) => { const f = Math.pow(10, n); return Math.round(x * f) / f; };
+  const mean = a => a.length ? a.reduce((s, v) => s + v, 0) / a.length : 0;
+  const pySplitWS = s => { const t = (s || '').trim(); return t ? t.split(/\s+/u) : []; };
+  const isUpperWord = w => w !== w.toLowerCase() && w === w.toUpperCase();
+
+  function entropy(s) {
+    const chars = cp(s); if (!chars.length) return 0;
+    const f = new Map(); for (const c of chars) f.set(c, (f.get(c) || 0) + 1);
+    let sum = 0; for (const v of f.values()) { const p = v / chars.length; sum += p * Math.log2(p); }
+    return -sum;                                  // -0.0 for one repeated character, as in Python
+  }
+  function isIPv4(h) {
+    const p = h.split('.'); if (p.length !== 4) return false;
+    return p.every(o => /^\d{1,3}$/.test(o) && Number(o) <= 255 && !(o.length > 1 && o[0] === '0'));
+  }
+  function isIPv6(h) { return h.includes(':') && /^[0-9a-f:.]+$/i.test(h) && (h.match(/:/g) || []).length >= 2; }
+  const extractURLs = t => (t || '').match(/https?:\/\/[^\s<>"']+|www\.[^\s<>"']+/giu) || [];
+  function netloc(u) {                                // urllib.parse.urlparse(u).netloc
+    const m = u.match(/^[a-zA-Z][a-zA-Z0-9+.\-]*:\/\/([^\/?#]*)/);
+    if (!m) return '';
+    const n = m[1];
+    if ((n.includes('[') && !n.includes(']')) || (n.includes(']') && !n.includes('['))) throw new Error('Invalid IPv6 URL');
+    return n;
+  }
+  function readability(text) {
+    if (!text) return 0;
+    const sentences = Math.max(1, text.split(/[.!?]+/).length);
+    const words = pySplitWS(text); if (!words.length) return 0;
+    const syl = words.reduce((a, w) => a + Math.max(1, (w.match(/[aeiouAEIOU]/g) || []).length), 0);
+    return Math.max(0, Math.min(100, 206.835 - 1.015 * (words.length / sentences) - 84.6 * (syl / words.length)));
+  }
+
+  // ── Minimal RFC 822 header handling, as used for messages composed by the tester
+  function parseHeaders(block) {
+    const out = [];
+    for (const line of (block || '').split(/\r?\n/)) {
+      if (/^[ \t]/.test(line) && out.length) { out[out.length - 1][1] += ' ' + line.trim(); continue; }
+      const i = line.indexOf(':'); if (i > 0) out.push([line.slice(0, i).trim(), line.slice(i + 1).trim()]);
+    }
+    return out;
+  }
+  function composeHeaders(sender, subject, headers) {        // mirrors api/routes.py build_raw_email
+    const head = (headers || '').replace(/^[\r\n]+|[\r\n]+$/g, '');
+    const lines = [];
+    if (head) {
+      lines.push(head);
+      if (sender && !('\n' + head.toLowerCase()).includes('\nfrom:')) lines.push('From: ' + sender);
+      if (subject && !('\n' + head.toLowerCase()).includes('\nsubject:')) lines.push('Subject: ' + subject);
+    } else {
+      if (sender) lines.push('From: ' + sender);
+      if (subject) lines.push('Subject: ' + subject);
+    }
+    return parseHeaders(lines.join('\n'));
+  }
+
+  // ═══════════════════════════════════════════════════════════════════════
+  // The 47 features (Table 3.1)
+  // ═══════════════════════════════════════════════════════════════════════
+  function extract(sender, subjectIn, bodyIn, headersText) {
+    const hdrs = composeHeaders(sender, subjectIn, headersText);
+    const get = n => { const h = hdrs.find(([k]) => k.toLowerCase() === n.toLowerCase()); return h ? h[1] : ''; };
+    const getAll = n => hdrs.filter(([k]) => k.toLowerCase() === n.toLowerCase());
+    const has = n => hdrs.some(([k]) => k === n);
+
+    const subject = get('Subject').replace(/\s+/gu, ' ').trim();
+    const body = (bodyIn || '').replace(/<[^>]+>/g, ' ').replace(/\s+/gu, ' ').trim();
+    const from = get('From');
+    const urls = extractURLs(body).concat(extractURLs(subject));
+    const f = {};
+
+    // Category 1 - header features (12)
+    const auth = get('Authentication-Results'), rspf = get('Received-SPF');
+    f.spf_pass = +(auth.toLowerCase().replace(/ /g, '').includes('spf=pass') || rspf.trim().toLowerCase().startsWith('pass'));
+    f.dkim_pass = +auth.toLowerCase().includes('dkim=pass');
+    f.dmarc_pass = +auth.toLowerCase().includes('dmarc=pass');
+    const domRe = /@([\p{L}\p{N}_.\-]+)/u;
+    const fd = from.match(domRe), rd = get('Reply-To').match(domRe);
+    f.reply_to_mismatch = +(!!(fd && rd) && fd[1].toLowerCase() !== rd[1].toLowerCase());
+    const sd = fd ? fd[1].toLowerCase() : '';
+    f.sender_free_provider = +FREE_EMAIL_PROVIDERS.includes(sd);
+    f.sender_domain_length = plen(sd);
+    f.received_hops = getAll('Received').length;
+    f.has_x_mailer = +has('X-Mailer');
+    f.sender_domain_entropy = pyRound(entropy(sd), 4);
+    const dm = from.match(/^"?([^"<]+)"?\s*</u);
+    f.has_display_name = +!!(dm && dm[1].trim());
+    f.sender_domain_digits = cp(sd).filter(c => /\p{Nd}/u.test(c)).length;
+    f.has_return_path = +has('Return-Path');
+
+    // Category 2 - content features (11)
+    const full = (subject + ' ' + body).toLowerCase();
+    f.body_length = plen(body);
+    f.subject_length = plen(subject);
+    f.urgency_keyword_count = URGENT_KEYWORDS.filter(k => full.includes(k)).length;
+    const rb = (bodyIn || body).toLowerCase();        // before tags are removed, as in Python _get_raw_body
+    f.has_html = +(rb.includes('<html') || rb.includes('<table') || rb.includes('<div') || rb.includes('<a href'));
+    f.exclamation_count = count(body, '!');
+    f.question_count = count(body, '?');
+    f.currency_mentions = ['$', '£', '€', 'USD', 'GBP'].reduce((a, s) => a + count(body, s), 0);
+    f.account_term_count = ACCOUNT_TERMS.filter(t => full.includes(t)).length;
+    const nWords = pySplitWS(body).length;
+    f.html_tag_density = pyRound(((bodyIn || body).match(/<[^>]+>/g) || []).length / Math.max(1, nWords), 4);
+    f.word_count = nWords;
+    f.attachment_mentioned = +(full.includes('attachment') || full.includes('attached') || full.includes('invoice'));
+
+    // Category 3 - URL / network features (14)
+    f.url_count = urls.length;
+    const domains = [];
+    for (const u of urls) { try { domains.push(netloc(u.startsWith('http') ? u : 'http://' + u).toLowerCase()); } catch (e) { /* skipped, as in Python */ } }
+    f.unique_domain_count = new Set(domains).size;
+    f.avg_url_length = pyRound(urls.length ? mean(urls.map(plen)) : 0, 2);
+    f.max_url_length = urls.length ? Math.max(...urls.map(plen)) : 0;
+    f.ip_based_url_count = domains.filter(d => isIPv4(d.split(':')[0])).length;
+    f.suspicious_tld_count = urls.filter(u => { const l = u.toLowerCase(); return SUSPICIOUS_TLDS.some(t => l.endsWith(t) || l.includes(t + '/')); }).length;
+    f.url_at_symbol_count = urls.filter(u => u.includes('@')).length;
+    f.https_url_count = urls.filter(u => u.toLowerCase().startsWith('https')).length;
+    f.http_url_count = urls.filter(u => u.toLowerCase().startsWith('http://')).length;
+    const de = domains.filter(Boolean).map(entropy);
+    f.avg_domain_entropy = pyRound(de.length ? mean(de) : 0, 4);
+    const ut = urls.join(' ');
+    f.url_special_char_density = pyRound(cp(ut).filter(c => !isAlnum(c) && !isSpace(c)).length / Math.max(1, plen(ut)), 4);
+    f.url_shortener_count = urls.filter(u => URL_SHORTENERS.some(s => u.toLowerCase().includes(s))).length;
+    f.url_dense_flag = +(urls.length > 3);
+    f.max_subdomain_depth = domains.reduce((m, d) => Math.max(m, d.split('.').length - 1), 0);
+
+    // Category 4 - linguistic features (10)
+    f.readability_score = pyRound(readability(body), 2);
+    const words = body.toLowerCase().match(WORDS) || [];
+    f.type_token_ratio = pyRound(new Set(words).size / Math.max(1, words.length), 4);
+    f.avg_word_length = pyRound(words.length ? mean(words.map(plen)) : 0, 2);
+    f.sentence_count = body.split(/[.!?]+/).filter(s => s.trim()).length;
+    const cased = body.match(WORDS) || [];
+    f.caps_word_ratio = pyRound(cased.filter(w => isUpperWord(w) && plen(w) > 1).length / Math.max(1, cased.length), 4);
+    const fullCase = subject + ' ' + body;
+    const wb = alt => new RegExp('(?<!' + W + ')(?:' + alt + ')(?!' + W + ')', 'giu');
+    f.first_person_pronoun_count = (fullCase.match(wb('I|me|my|myself|we|our|us')) || []).length;
+    f.second_person_pronoun_count = (fullCase.match(wb('you|your|yourself|yours')) || []).length;
+    f.long_token_density = pyRound(words.filter(w => plen(w) > 15).length / Math.max(1, words.length), 4);
+    f.body_entropy = pyRound(entropy(cp(body).slice(0, 2000).join('')), 4);
+    f.negative_sentiment_term_count = NEGATIVE_TERMS.filter(t => fullCase.toLowerCase().includes(t)).length;
+
+    return { features: f, vector: FEATURE_NAMES.map(n => f[n]), names: FEATURE_NAMES.slice(), urls };
+  }
+
+  // ═══════════════════════════════════════════════════════════════════════
+  // Model evaluation
+  // ═══════════════════════════════════════════════════════════════════════
+  const f32 = Math.fround;
+  const sigmoid = z => 1 / (1 + Math.exp(-z));
+
+  // XGBoost tree (JSON model format): go left when x < split_condition
+  function xgbLeaf(t, x) {
+    let n = 0;
+    while (t.l[n] !== -1) { const v = x[t.f[n]]; n = Number.isNaN(v) ? (t.d[n] ? t.l[n] : t.r[n]) : (v < t.c[n] ? t.l[n] : t.r[n]); }
+    return n;
+  }
+  // scikit-learn tree: go left when float32(x) <= threshold
+  function skProba(t, x) {
+    let n = 0;
+    while (t.l[n] !== -1) n = f32(x[t.f[n]]) <= t.t[n] ? t.l[n] : t.r[n];
+    return t.p[n];
+  }
+
+  // TreeSHAP (Lundberg et al., 2020, Algorithm 2) - path-dependent, cover-weighted,
+  // the same quantity computed by shap.TreeExplainer and XGBoost pred_contribs.
+  function treeShap(t, x, phi) {
+    const leaf = n => t.l[n] === -1;
+    function extend(m, pz, po, pi) {
+      const l = m.length;
+      m.push({ d: pi, z: pz, o: po, w: l === 0 ? 1 : 0 });
+      for (let i = l - 1; i >= 0; i--) {
+        m[i + 1].w += po * m[i].w * (i + 1) / (l + 1);
+        m[i].w = pz * m[i].w * (l - i) / (l + 1);
+      }
+    }
+    function unwind(m, i) {
+      const l = m.length - 1, o = m[i].o, z = m[i].z;
+      let n = m[l].w;
+      for (let j = l - 1; j >= 0; j--) {
+        if (o !== 0) { const tmp = m[j].w; m[j].w = n * (l + 1) / ((j + 1) * o); n = tmp - m[j].w * z * (l - j) / (l + 1); }
+        else m[j].w = (m[j].w * (l + 1)) / (z * (l - j));
+      }
+      for (let j = i; j < l; j++) { m[j].d = m[j + 1].d; m[j].z = m[j + 1].z; m[j].o = m[j + 1].o; }
+      m.pop();
+    }
+    function unwoundSum(m, i) {
+      const l = m.length - 1, o = m[i].o, z = m[i].z;
+      let n = m[l].w, total = 0;
+      for (let j = l - 1; j >= 0; j--) {
+        if (o !== 0) { const tmp = n * (l + 1) / ((j + 1) * o); total += tmp; n = m[j].w - tmp * z * (l - j) / (l + 1); }
+        else total += (m[j].w / z) / ((l - j) / (l + 1));
+      }
+      return total;
+    }
+    function recurse(j, path, pz, po, pi) {
+      const m = path.map(e => ({ ...e }));
+      extend(m, pz, po, pi);
+      if (leaf(j)) {
+        for (let i = 1; i < m.length; i++) phi[m[i].d] += unwoundSum(m, i) * (m[i].o - m[i].z) * t.c[j];
+        return;
+      }
+      const v = x[t.f[j]];
+      const hot = Number.isNaN(v) ? (t.d[j] ? t.l[j] : t.r[j]) : (v < t.c[j] ? t.l[j] : t.r[j]);
+      const cold = hot === t.l[j] ? t.r[j] : t.l[j];
+      let iz = 1, io = 1, k = 1;
+      for (; k < m.length; k++) if (m[k].d === t.f[j]) break;
+      if (k < m.length) { iz = m[k].z; io = m[k].o; unwind(m, k); }
+      recurse(hot, m, iz * t.h[hot] / t.h[j], io, t.f[j]);
+      recurse(cold, m, iz * t.h[cold] / t.h[j], 0, t.f[j]);
+    }
+    recurse(0, [], 1, 1, -1);
+  }
+  function expectedLeaf(t) {          // cover-weighted mean leaf value
+    function e(n) { return t.l[n] === -1 ? t.c[n] : (t.h[t.l[n]] * e(t.l[n]) + t.h[t.r[n]] * e(t.r[n])) / t.h[n]; }
+    return e(0);
+  }
+
+  const confidence = (p, th) => { const c = p >= th ? p : 1 - p; return c > CONF_HIGH ? 'HIGH' : c >= CONF_MEDIUM ? 'MEDIUM' : 'LOW'; };
+  const action = (p, th) => p >= CONF_HIGH ? 'BLOCK' : p >= QUARANTINE_THRESH ? 'QUARANTINE' : p >= th ? 'REVIEW' : 'ALLOW';
+  const severity = p => { for (const [n, lo] of SEVERITY_LEVELS) if (p >= lo) return n; return 'INFORMATIONAL'; };
+
+  // Score one email with an exported model; returns the same fields as POST /api/v1/scan
+  function predict(model, sender, subject, body, headers, includeShap = true) {
+    const t0 = now();
+    const ex = extract(sender, subject, body, headers);
+    const raw = ex.vector.map(v => Number.isFinite(v) ? f32(v) : 0);   // float32, as np.float32 in Python
+    const warnings = [];
+    if (raw.some(v => v < 0)) warnings.push('negative feature values detected: ' + ex.names.filter((n, i) => raw[i] < 0).join(', '));
+    if (model.feature_max) {
+      const far = ex.names.filter((n, i) => model.feature_max[i] > 0 && raw[i] > 10 * model.feature_max[i]);
+      if (far.length) warnings.push('values far outside the training range: ' + far.slice(0, 5).join(', '));
+    }
+    const xs = raw.map((v, i) => (v - model.scaler.mean[i]) / model.scaler.scale[i]);
+    const xf = xs.map(f32);                                               // XGBoost works in float32
+    const t1 = now();
+
+    let margin = model.xgb.base_margin;
+    for (const t of model.xgb.trees) margin += t.c[xgbLeaf(t, xf)];
+    const rawP = sigmoid(margin);
+    const p = sigmoid(model.platt.coef * margin + model.platt.intercept);
+    const t2 = now();
+
+    const th = model.threshold;
+    const label = p >= th ? 'PHISHING' : 'LEGITIMATE';
+    const ref = {};
+    if (model.rf) ref.random_forest = +(mean(model.rf.trees.map(t => skProba(t, xs)))).toFixed(4);
+    else ref.random_forest = null;
+    ref.logistic_regression = +sigmoid(model.lr.intercept + xs.reduce((a, v, i) => a + v * model.lr.coef[i], 0)).toFixed(4);
+    ref.decision_tree = +skProba(model.dt, xs).toFixed(4);
+    const refVals = Object.values(ref).filter(v => v !== null);
+    const agree = 1 + refVals.filter(v => (v >= 0.5) === (label === 'PHISHING')).length;
+    ref.mean_of_four = +mean([rawP, ...refVals]).toFixed(4);
+
+    let top = [], shap = {}, base = 0;
+    if (includeShap) {
+      const phi = new Array(raw.length).fill(0);
+      for (const t of model.xgb.trees) treeShap(t, xf, phi);
+      base = model.xgb.base_margin + model.xgb.trees.reduce((a, t) => a + (t.e ?? (t.e = expectedLeaf(t))), 0);
+      ex.names.forEach((n, i) => { shap[n] = +phi[i].toFixed(6); });
+      top = ex.names.map((n, i) => i).sort((a, b) => Math.abs(phi[b]) - Math.abs(phi[a])).slice(0, 8)
+        .map(i => ({ feature: ex.names[i], shap_value: +phi[i].toFixed(6), direction: phi[i] > 0 ? 'phishing' : 'legitimate', raw_value: +raw[i].toFixed(4) }));
+    }
+    const t3 = now();
+    return {
+      prediction_id: 'browser-' + Math.random().toString(16).slice(2, 10),
+      label, phishing_prob: +p.toFixed(4), threshold: th, confidence: confidence(p, th),
+      severity: severity(p), action: action(p, th),
+      xgboost_score: +p.toFixed(4), xgboost_raw_score: +rawP.toFixed(4),
+      reference_scores: ref, models_agreeing: agree, models_total: 1 + refVals.length,
+      top_features: top, shap_values: shap, shap_base_value: base,
+      feature_names: ex.names, feature_vector: raw.map(v => +v.toFixed(4)),
+      input_warnings: warnings, cache_hit: false,
+      feature_ms: +(t1 - t0).toFixed(3), model_ms: +(t2 - t1).toFixed(3), inference_time_ms: +(t3 - t0).toFixed(3),
+      model_version: model.model_version, trained_at: model.trained_at, feature_checksum: null,
+      _float32: raw, urls: ex.urls,
+    };
+  }
+  const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+
+  // SHA-256 of the float32 feature vector, first 16 hex chars (same as the API's feature_checksum)
+  async function featureChecksum(raw) {
+    try {
+      const buf = new Float32Array(raw).buffer;
+      const h = await (root.crypto || require('crypto').webcrypto).subtle.digest('SHA-256', buf);
+      return Array.from(new Uint8Array(h)).map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 16);
+    } catch (e) { return null; }
+  }
+
+  // ═══════════════════════════════════════════════════════════════════════
+  // Structural URL analysis (models/url_analyser.py)
+  // ═══════════════════════════════════════════════════════════════════════
+  const TRUSTED_TLDS = ['.com', '.co.uk', '.org', '.gov', '.edu', '.net', '.ac.uk', '.gov.uk', '.nhs.uk', '.mil', '.io', '.co'];
+  const BRANDS = ['paypal', 'amazon', 'google', 'microsoft', 'apple', 'barclays', 'lloyds', 'hsbc', 'natwest', 'halifax', 'santander', 'netflix', 'facebook'];
+  const TYPOSQUAT = ['paypa1', 'amaz0n', 'g00gle', 'micros0ft', 'app1e', 'faceb00k', 'rnicrosoft', 'arnazon', 'barc1ays', '11oyds'];
+  const LOGIN_WORDS = ['login', 'signin', 'sign-in', 'verify', 'secure', 'auth', 'password', 'account'];
+  const RULES = [
+    ['explicit_http', 0.28, 'Explicit HTTP (unencrypted)'], ['suspicious_tld', 0.42, 'Suspicious top-level domain'],
+    ['is_ip_address', 0.48, 'Raw IP address used as host'], ['is_shortener', 0.32, 'URL shortener hides destination'],
+    ['typosquat_pattern', 0.55, 'Typosquatting pattern'], ['punycode', 0.40, 'Punycode (internationalised) host'],
+    ['homograph_characters', 0.45, 'Look-alike characters from another script'], ['has_at_symbol', 0.32, "'@' in URL authority (redirection)"],
+    ['brand_in_subdomain_or_path', 0.20, 'Brand name outside the registered domain']];
+
+  function registeredDomain(host) {
+    const p = host.split('.');
+    if (p.length >= 3 && ['co.uk', 'ac.uk', 'gov.uk', 'org.uk', 'nhs.uk', 'com.au'].includes(p.slice(-2).join('.'))) return p.slice(-3).join('.');
+    return p.slice(-2).join('.');
+  }
+  function toASCII(host) {
+    try { return new URL('http://' + host).hostname; } catch (e) { return host; }
+  }
+  function urlStructuralFeatures(rawIn) {
+    const text = rawIn.trim();
+    const hadScheme = /^https?:\/\//i.test(text);
+    const s = hadScheme ? text : 'https://' + text;
+    const m = s.match(/^([a-zA-Z][a-zA-Z0-9+.\-]*):\/\/([^\/?#]*)([^?#]*)(?:\?([^#]*))?/) || [];
+    const scheme = (m[1] || '').toLowerCase(), nl = m[2] || '';
+    let path = m[3] || ''; const semi = path.lastIndexOf('/') >= 0 ? path.indexOf(';', path.lastIndexOf('/')) : path.indexOf(';');
+    if (semi >= 0) path = path.slice(0, semi);
+    const query = m[4] || '';
+    let hp = nl.includes('@') ? nl.slice(nl.lastIndexOf('@') + 1) : nl;
+    let host;
+    if (hp.startsWith('[')) host = hp.slice(1, hp.indexOf(']') >= 0 ? hp.indexOf(']') : undefined);
+    else host = hp.split(':')[0];
+    host = host.toLowerCase();
+    const ascii = host ? toASCII(host) : '';
+    const tld = host.includes('.') ? '.' + host.split('.').pop() : '';
+    const domain = registeredDomain(host);
+    const full = text.toLowerCase();
+    const nonAscii = cp(host).filter(c => c.codePointAt(0) > 127);
+    const qparams = query ? query.split('&').filter(Boolean).filter(kv => { const i = kv.indexOf('='); return i >= 0 && kv.slice(i + 1).length > 0; }).length : 0;
+    const brand = BRANDS.some(b => full.includes(b));
+    return {
+      protocol: hadScheme ? scheme + ':' : 'not specified',
+      is_https: hadScheme ? scheme === 'https' : false,
+      explicit_http: hadScheme && scheme === 'http',
+      host, registered_domain: domain, tld,
+      url_length: plen(text), host_length: plen(host), path_length: plen(path), query_length: plen(query),
+      query_param_count: qparams,
+      dot_count: count(host, '.'), hyphen_count: count(host, '-'),
+      digit_count: cp(host).filter(c => /\p{Nd}/u.test(c)).length,
+      subdomain_depth: Math.max(0, host.split('.').length - domain.split('.').length),
+      is_ip_address: isIPv4(host) || isIPv6(host),
+      has_at_symbol: nl.includes('@'),
+      suspicious_tld: SUSPICIOUS_TLDS.includes(tld),
+      trusted_tld: TRUSTED_TLDS.some(t => host.endsWith(t)),
+      is_shortener: URL_SHORTENERS.some(x => host.includes(x)),
+      domain_entropy: pyRound(entropy(domain), 3), host_entropy: pyRound(entropy(host), 3),
+      punycode: ascii.includes('xn--'),
+      homograph_characters: nonAscii.some(c => /[\p{Script=Cyrillic}\p{Script=Greek}\p{Script=Armenian}]/u.test(c)),
+      typosquat_pattern: TYPOSQUAT.some(p => full.includes(p)),
+      brand_keyword: brand,
+      brand_in_subdomain_or_path: brand && !BRANDS.some(b => domain.startsWith(b + '.')),
+      login_keyword: LOGIN_WORDS.some(w => full.includes(w)),
+    };
+  }
+  function urlStructuralScore(f) {
+    let r = 0; const inds = [];
+    for (const [k, w, label] of RULES) if (f[k]) { r += w; inds.push({ indicator: label, weight: w, direction: 'risk' }); }
+    const extra = [
+      [f.host_length > 35, 0.12, 'Long host name'], [f.hyphen_count > 2, 0.12, 'Many hyphens in host'],
+      [f.digit_count > 3 && !f.trusted_tld, 0.10, 'Many digits in host'], [f.subdomain_depth > 3, 0.14, 'Deep subdomain nesting'],
+      [f.domain_entropy > 3.8, 0.16, 'High-entropy (random-looking) domain'], [f.query_param_count > 5, 0.08, 'Many query parameters'],
+      [f.explicit_http && f.login_keyword && f.brand_keyword, 0.25, 'Brand + login words over HTTP']];
+    for (const [c, w, label] of extra) if (c) { r += w; inds.push({ indicator: label, weight: w, direction: 'risk' }); }
+    const safe = [[f.trusted_tld, -0.12, 'Commonly trusted TLD'], [f.is_https && !f.suspicious_tld, -0.08, 'HTTPS'],
+      [f.domain_entropy < 3.2 && !f.suspicious_tld, -0.05, 'Natural-looking domain']];
+    for (const [c, w, label] of safe) if (c) { r += w; inds.push({ indicator: label, weight: w, direction: 'safe' }); }
+    const p = sigmoid(r * 2.5 - 0.5);
+    return { score: pyRound(Math.min(0.99, Math.max(0.01, p)), 4), indicators: inds };
+  }
+  function urlAnalyse(raw) {
+    const f = urlStructuralFeatures(raw), { score, indicators } = urlStructuralScore(f);
+    return {
+      input: raw, structural_features: f, structural_risk_score: score,
+      structural_verdict: score >= 0.5 ? 'SUSPICIOUS' : score >= 0.35 ? 'UNCERTAIN' : 'LIKELY SAFE',
+      indicators, scoring_method: 'transparent rule-based structural score (not the XGBoost email model)',
+    };
+  }
+
+  const api = { FEATURE_NAMES, extract, predict, featureChecksum, treeShap, urlAnalyse, urlStructuralFeatures,
+    severity, action, confidence, PHISHING_THRESHOLD };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.OdaneEngine = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<!-- Trained model exported by backend/tools/build_standalone_tester.py ("null" = not embedded) -->
+<script id="odane-model" type="application/json">null</script>
+<script>
+// ══════════════════════════════════════════════════════════════════
+// Odane Guard Live Tester
+// Results come from one of three sources, chosen automatically:
+//   1. API      - the Odane Guard back-end, if it is running
+//   2. BROWSER  - the trained model embedded in this file, run in the page
+//                 (identical results to the API: same features, trees,
+//                 calibration, threshold and SHAP)
+//   3. FEATURES - no trained model available: the 47 features and the
+//                 indicators they reveal are shown; no score or verdict
+// ══════════════════════════════════════════════════════════════════
+const API = (() => {
+  const q = new URLSearchParams(location.search).get('api');
+  if (q) return q.replace(/\/$/, '');
+  if (location.protocol.startsWith('http') && location.port !== '3000') return location.origin + '/api/v1';
+  return 'http://localhost:8000/api/v1';
+})();
+let TOKEN = new URLSearchParams(location.search).get('token') || '';
+const FORCE = new URLSearchParams(location.search).get('mode');     // ?mode=browser|api|preview
+let MODEL = null;
+try { MODEL = JSON.parse(document.getElementById('odane-model').textContent); } catch (e) { MODEL = null; }
+const STATE = { api: false, apiModels: false, health: null };
+
+async function api(method, path, body, timeoutMs = 20000) {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), timeoutMs);
+  const opts = { method, headers: { 'Content-Type': 'application/json' }, signal: ctl.signal };
+  if (TOKEN) opts.headers.Authorization = 'Bearer ' + TOKEN;
+  if (body) opts.body = JSON.stringify(body);
+  try {
+    const r = await fetch(API + path, opts);
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error(typeof d.detail === 'string' ? d.detail : (d.title || `HTTP ${r.status}`)); e.status = r.status; throw e; }
+    return d;
+  } finally { clearTimeout(t); }
+}
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = v => typeof v === 'number' ? (Number.isInteger(v) ? v : v.toFixed(v < 10 ? 3 : 2)) : (v === true ? 'Yes' : v === false ? 'No' : (v ?? '—'));
+const extractURLs = t => (t.match(/https?:\/\/[^\s<>"']+|www\.[^\s<>"']+/gi) || []);
+const flagImg = (code, w = 80) => code ? `https://flagcdn.com/w${w}/${code.toLowerCase()}.png` : '';
+const SPIN = `<svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="16" fill="none" stroke="var(--border)" stroke-width="3.5"/><circle cx="22" cy="22" r="16" fill="none" stroke="var(--blue-l)" stroke-width="3.5" stroke-dasharray="25 75" stroke-linecap="round" class="spin"/></svg>`;
+const BTN_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>';
+const CODE = s => `<code style="font-family:var(--mono);color:var(--blue-p)">${s}</code>`;
+
+function emailMode() {
+  if (FORCE === 'preview') return 'preview';
+  if (FORCE === 'browser' && MODEL) return 'browser';
+  if (STATE.api && STATE.apiModels && FORCE !== 'browser') return 'api';
+  if (MODEL) return 'browser';
+  return 'preview';
+}
+const urlMode = () => (STATE.api && FORCE !== 'browser' && FORCE !== 'preview') ? 'api' : 'browser';
+
+// ── Status pill ──────────────────────────────────────────────────
+async function checkHealth() {
+  const pill = document.querySelector('.live-pill');
+  try {
+    const h = await api('GET', '/health', null, 2500);
+    STATE.api = true; STATE.apiModels = !!(h.models_loaded && h.models_loaded.length); STATE.health = h;
+  } catch { STATE.api = false; STATE.apiModels = false; }
+  const m = emailMode();
+  const txt = m === 'api' ? 'API ONLINE · ' + esc(STATE.health.model_version)
+    : m === 'browser' ? 'IN-BROWSER MODEL · ' + esc(MODEL.model_version) + (STATE.api ? ' · API UP' : '')
+    : (STATE.api ? 'API ONLINE' : 'RUNNING IN YOUR BROWSER');
+  const col = m === 'api' || STATE.api ? 'var(--grn2)' : 'var(--blue-p)';
+  pill.style.display = (m === 'preview' && !STATE.api) ? 'none' : '';
+  pill.innerHTML = `<div class="live-dot" style="background:${col}"></div>${txt}`;
+  pill.style.color = col; pill.style.borderColor = col;
+  pill.title = m === 'api' ? `Results from ${API}` : m === 'browser'
+    ? `Trained model embedded in this file (trained ${MODEL.trained_at || '?'}, ${MODEL.n_train || '?'} training emails). Runs entirely in your browser.`
+    : 'No trained model: run python train.py, then python tools/build_standalone_tester.py (or start the back-end).';
+}
+checkHealth(); setInterval(checkHealth, 20000);
+
+// ── Feature-only analysis (no trained model) ─────────────────────
+function previewResult(sender, subject, body, headers) {
+  const t0 = performance.now();
+  const ex = OdaneEngine.extract(sender, subject, body, headers);
+  return { ex, ms: performance.now() - t0 };
+}
+// ── Shared render helpers ────────────────────────────────────────
+const sevColour = s => ({ CRITICAL: 'var(--red2)', HIGH: '#f39c12', MEDIUM: 'var(--amb2)', LOW: '#aed6f1', INFORMATIONAL: 'var(--grn2)' }[s] || 'var(--t2)');
+const actClass = a => ({ BLOCK: 'p-block', QUARANTINE: 'p-quar', REVIEW: 'p-rev', ALLOW: 'p-allow' }[a] || 'p-rev');
+
+const SRC_LABEL = { api: 'XGBoost decision (back-end API)', browser: 'XGBoost decision (trained model, run in this browser)' };
+
+function verdictHTML(r, mode) {
+  const isP = r.label === 'PHISHING';
+  const cls = isP ? 'vph' : 'vok', col = isP ? 'var(--red2)' : 'var(--grn2)';
+  return `<div class="verdict ${cls} up"><div class="v-row"><div>
+      <div class="v-label" style="color:${col}">${isP ? 'Phishing detected' : 'Legitimate'}</div>
+      <div class="v-sub">${SRC_LABEL[mode]} · threshold ${r.threshold} · ${esc(r.confidence)} confidence · <span style="color:${sevColour(r.severity)}">${esc(r.severity)}</span>${r.cache_hit ? ' · cached' : ''}</div>
+      <span class="pill ${actClass(r.action)}" style="margin-top:8px;display:inline-flex">${esc(r.action)}</span>
+    </div><div class="v-score" style="color:${col}">${r.phishing_prob.toFixed(4)}</div></div></div>`;
+}
+
+function scoresHTML(r) {
+  const col = r.label === 'PHISHING' ? 'var(--red2)' : 'var(--grn2)';
+  const bar = (n, p, pr) => { if (p === null || p === undefined) return `<div class="mbar"><span class="mb-n">${n}</span><span style="font-size:11.5px;color:var(--t4)">not embedded in this file - available from the API</span></div>`; const c = p >= 0.5 ? 'var(--red2)' : 'var(--grn2)'; return `<div class="mbar"><span class="mb-n${pr ? ' pr' : ''}">${n}</span><div class="mb-t"><div class="mb-f" style="width:${(p * 100).toFixed(1)}%;background:${c}"></div></div><span class="mb-v" style="color:${c}">${p.toFixed(3)}</span></div>`; };
+  const rs = r.reference_scores;
+  return `<div class="mgrid">
+      <div class="mcard"><div class="mc-l">XGBoost (calibrated) ★</div><div class="mc-v" style="color:${col}">${r.xgboost_score.toFixed(4)}</div></div>
+      <div class="mcard"><div class="mc-l">XGBoost raw output</div><div class="mc-v">${r.xgboost_raw_score.toFixed(4)}</div></div>
+      <div class="mcard"><div class="mc-l">Severity</div><div class="mc-v" style="color:${sevColour(r.severity)};font-size:13px">${esc(r.severity)}</div></div>
+      <div class="mcard"><div class="mc-l">Time (features / model / total)</div><div class="mc-v" style="font-size:13px">${r.feature_ms.toFixed(1)} / ${r.model_ms.toFixed(1)} / ${r.inference_time_ms.toFixed(1)} ms</div></div>
+    </div>
+    <div class="stitle">Decision model</div>${bar('XGBoost ★ (verdict)', r.xgboost_score, true)}
+    <div class="stitle" style="margin-top:12px">Reference models — advisory, not used in the verdict</div>
+    ${bar('Random Forest', rs.random_forest)}${bar('Log. Regression', rs.logistic_regression)}${bar('Decision Tree', rs.decision_tree)}
+    <div style="font-size:11.5px;color:var(--t3);margin-top:6px">Mean of the model scores: ${rs.mean_of_four.toFixed(4)} · ${r.models_agreeing}/${r.models_total || 4} models agree with the verdict</div>`;
+}
+
+function shapHTML(r) {
+  const tf = (r.top_features || []).filter(f => Math.abs(f.shap_value) > 1e-6);
+  if (!tf.length) return '';
+  const max = Math.max(...tf.map(f => Math.abs(f.shap_value)), 1e-6);
+  return `<div class="stitle" style="margin-top:14px">SHAP contributions (XGBoost, this email)</div>
+    <div style="font-size:11.5px;color:var(--t3);margin-bottom:7px">Red → pushes towards phishing · Green → towards legitimate · grey column = feature value · base value ${r.shap_base_value.toFixed(3)} (log-odds)</div>
+    ${tf.map(f => { const pos = f.shap_value > 0, c = pos ? 'var(--red2)' : 'var(--grn2)'; return `<div class="srow"><div class="sdot" style="background:${c}"></div><span class="sf">${esc(f.feature)}</span><span class="sr">${fmt(f.raw_value)}</span><div class="sbw"><div class="sbb"><div class="sbf" style="width:${(Math.abs(f.shap_value) / max * 100).toFixed(1)}%;background:${c}"></div></div></div><span class="sv" style="color:${c}">${pos ? '+' : ''}${f.shap_value.toFixed(3)}</span></div>`; }).join('')}`;
+}
+
+function featureGrid(names, vector, highlight) {
+  return `<div class="fgrid">${names.map((n, i) => { const s = highlight[n]; const hc = s > 0 ? 'var(--red2)' : 'var(--grn2)'; return `<div class="fi2" style="${s !== undefined ? 'border-left:2px solid ' + hc : ''}"><span class="fn">${esc(n)}</span><span class="fv" style="${s !== undefined ? 'color:' + hc : ''}">${fmt(vector[i])}</span></div>`; }).join('')}</div>`;
+}
+function featuresHTML(r) {
+  if (!r.feature_names || !r.feature_names.length) return '';
+  const shap = Object.fromEntries((r.top_features || []).filter(f => Math.abs(f.shap_value) > 1e-6).map(f => [f.feature, f.shap_value]));
+  return `<div class="stitle" style="margin-top:14px">All ${r.feature_names.length} features (Table 3.1)</div>
+    ${featureGrid(r.feature_names, r.feature_vector, shap)}
+    <div style="font-size:11px;color:var(--t4);margin-top:8px;font-family:var(--mono)">prediction ${esc(r.prediction_id)} · model ${esc(r.model_version)} · feature checksum ${esc(r.feature_checksum || '—')}</div>
+    ${r.input_warnings && r.input_warnings.length ? `<div class="ind i-warn" style="margin-top:8px">⚠ ${r.input_warnings.map(esc).join('; ')}</div>` : ''}`;
+}
+
+function howBox(mode, r) {
+  const inner = mode === 'api'
+    ? `The email was sent to ${CODE('POST ' + esc(API) + '/scan')}. The back-end extracted the 47 features, scored them with the trained XGBoost model (Platt-calibrated, threshold ${r.threshold}) and computed SHAP values with TreeExplainer.`
+    : `The trained model is embedded in this file (${esc(MODEL.model_version)}, trained ${esc((MODEL.trained_at || '').slice(0, 10))} on ${esc(MODEL.n_train)} emails, ${MODEL.xgb.n_trees} XGBoost trees) and ran in your browser: the same 47-feature extraction, scaler, XGBoost trees, Platt calibration (threshold ${r.threshold}) and TreeSHAP as the back-end, which gives identical scores. Nothing was sent to a server.`;
+  return `<div style="margin-top:14px;padding:12px;background:rgba(9,20,34,.6);border:1px solid rgba(26,48,85,.7);border-radius:10px;font-size:12px;color:var(--t2);line-height:1.7">
+    <strong style="color:var(--text)">How this result was produced</strong><br/>${inner}
+    The authentication checkboxes add an ${CODE('Authentication-Results')} header to the test message.</div>`;
+}
+
+// Before a trained model is available: show the email's measured characteristics
+// (exact features and the indicators they reveal). No score or verdict is shown.
+function previewHTML(pv) {
+  const f = pv.ex.features, ind = [];
+  const add = (cond, bad, txt) => { if (cond) ind.push({ bad, txt }); };
+  for (const [k, n] of [['spf_pass', 'SPF'], ['dkim_pass', 'DKIM'], ['dmarc_pass', 'DMARC']]) ind.push({ bad: !f[k], txt: `${n} ${f[k] ? 'pass' : 'not passed'}` });
+  add(f.reply_to_mismatch, true, 'Reply-To differs from sender');
+  add(f.sender_free_provider, true, 'Free email provider');
+  add(f.sender_domain_digits > 0, true, `Digits in sender domain (${f.sender_domain_digits})`);
+  add(f.urgency_keyword_count > 0, true, `Urgency words: ${f.urgency_keyword_count}`);
+  add(f.account_term_count > 0, true, `Account / login terms: ${f.account_term_count}`);
+  add(f.negative_sentiment_term_count > 0, true, `Threat words: ${f.negative_sentiment_term_count}`);
+  add(f.suspicious_tld_count > 0, true, `Links to suspicious TLDs: ${f.suspicious_tld_count}`);
+  add(f.ip_based_url_count > 0, true, `Links to raw IP addresses: ${f.ip_based_url_count}`);
+  add(f.url_shortener_count > 0, true, `Shortened links: ${f.url_shortener_count}`);
+  add(f.url_at_symbol_count > 0, true, `'@' inside links: ${f.url_at_symbol_count}`);
+  add(f.http_url_count > 0, true, `Unencrypted (http) links: ${f.http_url_count}`);
+  add(f.https_url_count > 0 && !f.http_url_count, false, `All links use https (${f.https_url_count})`);
+  add(f.caps_word_ratio >= 0.15, true, `Many CAPITALISED words (${Math.round(f.caps_word_ratio * 100)}%)`);
+  add(f.exclamation_count >= 3, true, `Exclamation marks: ${f.exclamation_count}`);
+  add(f.attachment_mentioned, true, 'Mentions an attachment / invoice');
+  add(f.url_count === 0, false, 'No links');
+  const chips = ind.map(i => `<span class="ind ${i.bad ? 'i-bad' : 'i-ok'}">${i.bad ? '✗' : '✓'} ${esc(i.txt)}</span>`).join('');
+  const sd = (pv.ex.urls && pv.ex.urls.length) ? pv.ex.urls : [];
+  const left = `<div class="gcard up" style="margin-top:14px">
+    <div class="stitle">Indicators found in this email</div>
+    <div class="inds">${chips}</div>
+    <div class="stitle" style="margin-top:6px">All 47 features (Table 3.1)</div>
+    ${featureGrid(pv.ex.names, pv.ex.vector, {})}
+    <div style="font-size:11px;color:var(--t4);margin-top:8px;font-family:var(--mono)">features computed in ${pv.ms.toFixed(1)} ms in your browser</div></div>`;
+  const cell = (l, v) => `<div class="mcard"><div class="mc-l">${l}</div><div class="mc-v" style="font-size:14px">${esc(v)}</div></div>`;
+  const right = `<div class="gcard up">
+    <div class="stitle" style="margin-bottom:14px">Email analysis</div>
+    <div class="mgrid">
+      ${cell('Sender domain', (document.getElementById('ef').value.match(/@([^\s>]+)/) || [, '—'])[1])}
+      ${cell('Authentication', ['spf_pass', 'dkim_pass', 'dmarc_pass'].filter(k => f[k]).length + ' / 3 passed')}
+      ${cell('Links', f.url_count + ' (' + f.unique_domain_count + ' domain' + (f.unique_domain_count === 1 ? '' : 's') + ')')}
+      ${cell('Words / sentences', f.word_count + ' / ' + f.sentence_count)}
+      ${cell('Readability', f.readability_score.toFixed(1))}
+      ${cell('Risk indicators', ind.filter(i => i.bad).length)}
+    </div>
+    ${sd.length ? `<div class="stitle" style="margin-top:6px">Links in this email</div>${sd.slice(0, 6).map(u => `<div class="mbar" style="justify-content:space-between"><span style="font-family:var(--mono);font-size:12px;color:var(--t2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1">${esc(u)}</span><button onclick="switchTab('url',document.querySelectorAll('.tab')[1]);setURL(${JSON.stringify(u).replace(/"/g, '&quot;')});setTimeout(runURLScan,200)" style="font-size:11.5px;font-weight:700;background:var(--blue);color:#fff;border:none;border-radius:7px;padding:5px 12px;cursor:pointer;font-family:var(--font);margin-left:10px">Scan URL →</button></div>`).join('')}` : ''}
+  </div>`;
+  return { left, right };
+}
+
+// ══════════════════════════════════════════════════════════════════
+// EMAIL SCAN  →  API, or the embedded model in this browser
+// ══════════════════════════════════════════════════════════════════
+async function runEmailScan() {
+  const sender = document.getElementById('ef').value.trim(),
+        subject = document.getElementById('es').value.trim(),
+        body = document.getElementById('eb').value.trim();
+  if (!body && !subject) { alert('Please enter at least a subject or body.'); return; }
+  const btn = document.getElementById('e-btn'); btn.disabled = true; btn.textContent = 'Analysing…';
+  const L = document.getElementById('email-left-result'), R = document.getElementById('email-right');
+  L.innerHTML = '';
+  const auth = ['spf', 'dkim', 'dmarc'].map(k => `${k}=${document.getElementById('c' + k).checked ? 'pass' : 'fail'}`).join(' ');
+  const headers = `Authentication-Results: odane-tester; ${auth}`;
+  await checkHealth();
+  let mode = emailMode();
+  R.innerHTML = `<div class="gcard spin-wrap">${SPIN}<div class="spin-msg">${mode === 'api' ? 'Sending to Odane Guard API…' : 'Analysing in your browser…'}</div></div>`;
+  try {
+    let r;
+    if (mode === 'api') {
+      try { r = await api('POST', '/scan', { sender, subject, body, headers, include_shap: true, include_features: true, source: 'tester' }); }
+      catch (e) { if (!MODEL) throw e; mode = 'browser'; }
+    }
+    if (mode === 'browser') {
+      r = OdaneEngine.predict(MODEL, sender, subject, body, headers, true);
+      r.feature_checksum = await OdaneEngine.featureChecksum(r._float32);
+    }
+    if (mode === 'preview') {
+      const v = previewHTML(previewResult(sender, subject, body, headers));
+      L.innerHTML = v.left; R.innerHTML = v.right; return;
+    }
+    const urls = extractURLs(body + ' ' + subject);
+    const urlNote = urls.length ? `<div style="background:rgba(85,133,194,.12);border:1px solid rgba(106,157,212,.3);border-radius:10px;padding:10px 14px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px"><span style="font-size:13px;color:var(--t2)">🔗 ${urls.length} URL${urls.length > 1 ? 's' : ''} found</span><button onclick="switchTab('url',document.querySelectorAll('.tab')[1]);setURL(${JSON.stringify(urls[0]).replace(/"/g, '&quot;')});setTimeout(runURLScan,200)" style="font-size:12px;font-weight:700;background:var(--blue);color:#fff;border:none;border-radius:7px;padding:6px 14px;cursor:pointer;font-family:var(--font)">Scan URL →</button></div>` : '';
+    L.innerHTML = `<div class="gcard up" style="margin-top:14px">${verdictHTML(r, mode)}${urlNote}${shapHTML(r)}${featuresHTML(r)}</div>`;
+    R.innerHTML = `<div class="gcard up"><div class="stitle" style="margin-bottom:14px">Classification</div>${scoresHTML(r)}${howBox(mode, r)}</div>`;
+  } catch (e) {
+    R.innerHTML = `<div class="gcard up" style="border-color:rgba(255,59,46,.5)"><div class="v-label" style="color:var(--red2);font-size:18px">No result</div><div style="font-size:13px;color:var(--t2);margin-top:8px">${esc(e.message || e)}</div></div>`;
+  } finally {
+    btn.innerHTML = BTN_ICON + ' Analyse Email'; btn.disabled = false;
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════
+// URL SCAN  →  GET /api/v1/url?u=…
+// ══════════════════════════════════════════════════════════════════
+function buildBrowser(rawURL, isRisky, prob) {
+  const full = /^https?:\/\//i.test(rawURL) ? rawURL : 'https://' + rawURL;
+  const isHTTPS = !/^http:\/\//i.test(rawURL);
+  const display = rawURL.length > 62 ? rawURL.slice(0, 62) + '…' : rawURL;
+  const overlay = isRisky
+    ? `<div class="threat-overlay"><div class="threat-bg"></div><div class="threat-box"><div class="threat-ico">⛔</div><div class="threat-t">Suspicious URL</div><div class="threat-s">Do not enter credentials on this site</div><div class="threat-sc">Structural risk: ${prob.toFixed(3)}</div></div></div>`
+    : `<div class="safe-badge"><span style="font-size:15px">✅</span><span class="safe-badge-t">No structural threat indicators</span></div>`;
+  return `<div class="browser up"><div class="bc-top"><div class="bc-dots"><div class="bc-dot" style="background:#ff5f57"></div><div class="bc-dot" style="background:#ffbd2e"></div><div class="bc-dot" style="background:#28c840"></div></div>
+    <div class="bc-bar"><span style="color:${isHTTPS ? 'var(--grn2)' : 'var(--red2)'};font-size:13px">${isHTTPS ? '🔒' : '⚠️'}</span><span class="bc-url" style="color:${isHTTPS ? 'var(--t2)' : 'var(--red3)'}">${esc(display)}</span></div>
+    <button class="bc-act" onclick="retryShot()" title="Reload"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.12"/></svg></button></div>
+    <div class="bc-body" id="bc-body" style="min-height:380px">
+      <div class="bc-loading" id="bc-load" style="min-height:380px">${SPIN}<div class="bc-loading-txt">Fetching screenshot…</div><div class="bc-loading-src" id="bc-load-src">screenshot service · the page is not opened in your browser</div></div>
+      <img id="site-ss" src="" alt="Screenshot" style="display:none;width:100%;object-fit:cover;object-position:top center" onload="onSSLoad()" onerror="onSSErr()"/>
+      <div class="bc-error" id="bc-err"><div class="bc-error-ico">🌐</div><div class="bc-error-t">Screenshot unavailable</div><div class="bc-error-s">The screenshot services could not render this site (it may block automated browsers or be offline). The analysis on the left and below does not depend on the screenshot.</div><button class="bc-open" style="background:none;cursor:pointer" onclick="retryShot()">Try the screenshot again</button></div>
+      <div id="site-overlay" style="display:none">${overlay}</div></div>
+    <div class="bc-footer"><span id="bc-shot-src">Screenshot</span><span style="color:${isHTTPS ? 'var(--grn2)' : 'var(--red2)'}">${isHTTPS ? '🔒 HTTPS' : '⚠ HTTP'}</span></div></div>`;
+}
+// Screenshot sources, tried in order. A source only "succeeds" if it returns a
+// real screenshot: mShots first serves a small "generating" placeholder, so it is
+// re-polled until the full-size image is ready; tiny or error images are rejected.
+const SHOT_W = 1200, SHOT_H = 750;
+const SHOTS = [
+  { name: 'WordPress mShots', url: u => `https://s0.wp.com/mshots/v1/${encodeURIComponent(u)}?w=${SHOT_W}&h=${SHOT_H}`, polls: 8, ok: im => im.naturalWidth === SHOT_W },
+  { name: 'thum.io', url: u => `https://image.thum.io/get/width/${SHOT_W}/crop/${SHOT_H}/noanimate/${encodeURIComponent(u)}`, polls: 2, ok: im => im.naturalWidth >= 600 },
+];
+function startShot(full) {
+  const img = document.getElementById('site-ss'); if (!img) return;
+  img.dataset.fullurl = full; img.dataset.src = '0'; img.dataset.poll = '0';
+  img.style.display = 'none';
+  document.getElementById('bc-load').style.display = 'flex'; document.getElementById('bc-err').style.display = 'none';
+  loadShot(img);
+}
+function loadShot(img) {
+  const s = SHOTS[+img.dataset.src]; if (!s) return shotFailed();
+  const src = document.getElementById('bc-load-src');
+  if (src) src.textContent = `${s.name}${+img.dataset.poll ? ' · rendering, attempt ' + (+img.dataset.poll + 1) : ''} · the page is not opened in your browser`;
+  img.src = s.url(img.dataset.fullurl) + (+img.dataset.poll ? (s.url('').includes('?') ? '&' : '?') + 'r=' + Date.now() : '');
+}
+function nextShot(img, sameSource) {
+  const s = SHOTS[+img.dataset.src], full = img.dataset.fullurl;
+  if (sameSource && +img.dataset.poll + 1 < s.polls) img.dataset.poll = String(+img.dataset.poll + 1);
+  else { img.dataset.src = String(+img.dataset.src + 1); img.dataset.poll = '0'; }
+  setTimeout(() => { if (img.dataset.fullurl === full) loadShot(img); }, sameSource ? 3000 : 0);
+}
+function onSSLoad() {
+  const img = document.getElementById('site-ss'); if (!img || !img.dataset.fullurl) return;
+  const s = SHOTS[+img.dataset.src];
+  if (s && !s.ok(img)) return nextShot(img, true);
+  document.getElementById('bc-load').style.display = 'none'; img.style.display = 'block';
+  const foot = document.getElementById('bc-shot-src'); if (foot && s) foot.textContent = 'Screenshot · ' + s.name;
+  const o = document.getElementById('site-overlay'); if (o) o.style.display = 'block';
+}
+function onSSErr() { const img = document.getElementById('site-ss'); if (img && img.dataset.fullurl) nextShot(img, true); }
+function shotFailed() {
+  document.getElementById('bc-load').style.display = 'none'; document.getElementById('bc-err').style.display = 'flex';
+  const o = document.getElementById('site-overlay'); if (o) o.style.display = 'block';
+}
+function retryShot() { const i = document.getElementById('site-ss'); if (i && i.dataset.fullurl) startShot(i.dataset.fullurl); }
+
+function netCardHTML(d, mode) {
+  const g = d.geolocation || {}, dns = d.dns || {}, cert = d.tls_certificate;
+  const ip = (dns.a_records || [])[0];
+  const cell = (l, v, sub = '') => `<div class="ip-meta-item"><div class="ip-meta-l">${l}</div><div class="ip-meta-v">${esc(v ?? '—')}</div>${sub ? `<div style="font-size:11px;color:var(--t3);font-family:var(--mono)">${esc(sub)}</div>` : ''}</div>`;
+  return `<div class="ip-card up"><div class="stitle" style="margin-bottom:14px">${mode === 'api' ? 'DNS, reverse DNS, certificate &amp; geolocation (server-side)' : 'DNS, reverse DNS &amp; geolocation'}</div>
+    ${ip ? `<div style="display:flex;align-items:center;gap:16px;padding:16px;background:rgba(9,20,34,.7);border:1px solid rgba(26,48,85,.9);border-radius:12px;margin-bottom:12px">
+      ${g.country_code ? `<img src="${flagImg(g.country_code)}" alt="" style="width:72px;border-radius:6px" onerror="this.style.display='none'"/>` : ''}
+      <div style="flex:1;min-width:0"><div style="font-size:22px;font-weight:800">${esc(g.country || 'Location unknown')}</div>
+      <div style="font-size:15px;font-weight:700;font-family:var(--mono);color:var(--blue-p)">${esc(ip)} <span style="font-size:11px;color:var(--t4)">${esc(g.asn || '')}</span></div></div></div>` :
+      `<div style="padding:14px;color:var(--t2);font-size:13px">${esc(dns.error || 'Host did not resolve')}</div>`}
+    <div class="ip-meta">
+      ${cell('Reverse DNS (PTR)', dns.reverse_dns || 'none')}
+      ${cell('All A records', (dns.a_records || []).join(', ') || '—')}
+      ${cell('City / region', g.city, g.region || '')}
+      ${cell('ISP / organisation', g.isp)}
+      ${cell('Timezone', g.timezone)}
+      ${cell('Geolocation source', g.source || g.error)}
+      ${mode === 'api' ? `${cell('TLS certificate', cert ? (cert.valid ? 'valid' + (cert.self_signed ? ' (self-signed)' : '') : cert.valid === false ? 'INVALID' : 'not checked') : 'n/a (HTTP)', cert && cert.valid ? `${cert.issuer || ''} · expires in ${cert.days_to_expiry} d` : (cert && cert.error) || '')}
+      ${cell('Certificate age', cert && cert.valid ? cert.certificate_age_days + ' days' : '—')}` : ''}
+    </div></div>`;
+}
+
+// Browser-side network lookups (used when the back-end is not running)
+async function getJSON(url, ms = 6000) {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), ms);
+  try { const r = await fetch(url, { signal: ctl.signal, headers: { Accept: 'application/dns-json, application/json' } }); return r.ok ? await r.json() : null; }
+  catch { return null; } finally { clearTimeout(t); }
+}
+async function doh(name, type) {
+  for (const base of ['https://dns.google/resolve', 'https://cloudflare-dns.com/dns-query']) {
+    const d = await getJSON(`${base}?name=${encodeURIComponent(name)}&type=${type}`);
+    if (d) return d;
+  }
+  return null;
+}
+async function browserNetwork(host, isHTTPS, isIP) {
+  const dns = { a_records: [], reverse_dns: null, error: null };
+  if (isIP) dns.a_records = [host];
+  else {
+    const d = await doh(host, 'A');
+    if (!d) dns.error = 'DNS-over-HTTPS lookup failed (offline or blocked)';
+    else { dns.a_records = (d.Answer || []).filter(a => a.type === 1).map(a => a.data); if (!dns.a_records.length) dns.error = d.Status === 3 ? 'Domain does not exist (NXDOMAIN)' : 'No A records'; }
+  }
+  const ip = dns.a_records[0];
+  if (ip && /^\d+\.\d+\.\d+\.\d+$/.test(ip)) {
+    const ptr = await doh(ip.split('.').reverse().join('.') + '.in-addr.arpa', 'PTR');
+    const rec = ptr && (ptr.Answer || []).find(a => a.type === 12);
+    dns.reverse_dns = rec ? rec.data.replace(/\.$/, '') : null;
+  }
+  let geo = { source: null };
+  if (ip) {
+    const g = await getJSON(`https://ipwho.is/${ip}`);
+    if (g && g.success !== false && g.country) {
+      const c = g.connection || {};
+      geo = { source: 'ipwho.is', country: g.country, country_code: g.country_code, city: g.city, region: g.region, timezone: (g.timezone || {}).id, isp: c.isp || c.org, asn: c.asn ? 'AS' + c.asn : null };
+    } else {
+      const a = await getJSON(`https://ipapi.co/${ip}/json/`);
+      geo = a && a.country_name ? { source: 'ipapi.co', country: a.country_name, country_code: a.country_code, city: a.city, region: a.region, timezone: a.timezone, isp: a.org, asn: a.asn } : { source: null, error: 'geolocation unavailable' };
+    }
+  }
+  return {
+    dns, geolocation: geo,
+    tls_certificate: isHTTPS ? { valid: null, error: 'browsers cannot read certificates - start the back-end for certificate checks' } : null,
+    known_malicious: null,
+  };
+}
+
+async function runURLScan() {
+  const raw = document.getElementById('url-in').value.trim();
+  if (!raw) { alert('Please enter a URL.'); return; }
+  const btn = document.getElementById('url-btn'); btn.disabled = true; btn.textContent = 'Analysing…';
+  document.getElementById('url-left-result').innerHTML = '';
+  await checkHealth();
+  let mode = urlMode();
+  document.getElementById('url-right').innerHTML = `<div class="gcard spin-wrap">${SPIN}<div class="spin-msg">${mode === 'api' ? 'Server is resolving DNS, certificate and location…' : 'Resolving DNS and location from your browser…'}</div></div>`;
+  try {
+    let d;
+    if (mode === 'api') { try { d = await api('GET', '/url?u=' + encodeURIComponent(raw)); } catch (e) { mode = 'browser'; } }
+    if (mode === 'browser') {
+      d = OdaneEngine.urlAnalyse(raw);
+      const sf = d.structural_features;
+      Object.assign(d, await browserNetwork(sf.host, sf.is_https || sf.protocol === 'not specified', sf.is_ip_address));
+    }
+    const f = d.structural_features, p = d.structural_risk_score;
+    const risky = p >= 0.5;
+    const col = risky ? 'var(--red2)' : p >= 0.35 ? 'var(--amb2)' : 'var(--grn2)';
+    const show = ['protocol', 'host', 'registered_domain', 'tld', 'url_length', 'host_length', 'path_length', 'query_length', 'query_param_count', 'dot_count', 'hyphen_count', 'digit_count', 'subdomain_depth', 'is_ip_address', 'has_at_symbol', 'suspicious_tld', 'trusted_tld', 'is_shortener', 'domain_entropy', 'host_entropy', 'punycode', 'homograph_characters', 'typosquat_pattern', 'brand_keyword', 'login_keyword'];
+    const badKeys = ['explicit_http', 'is_ip_address', 'has_at_symbol', 'suspicious_tld', 'is_shortener', 'punycode', 'homograph_characters', 'typosquat_pattern'];
+    document.getElementById('url-left-result').innerHTML = `<div class="gcard up" style="margin-top:14px">
+      <div class="verdict ${risky ? 'vph' : p >= 0.35 ? 'vun' : 'vok'} up"><div class="v-row"><div>
+        <div class="v-label" style="color:${col}">${esc(d.structural_verdict)}</div>
+        <div class="v-sub">Structural URL risk score (rule-based, ${mode === 'api' ? 'back-end' : 'same rules run in your browser'})</div></div>
+        <div class="v-score" style="color:${col}">${p.toFixed(3)}</div></div></div>
+      <div class="stitle">Risk indicators</div>
+      <div class="inds">${d.indicators.length ? d.indicators.map(i => `<span class="ind ${i.direction === 'risk' ? 'i-bad' : 'i-ok'}">${i.direction === 'risk' ? '✗' : '✓'} ${esc(i.indicator)}</span>`).join('') : '<span style="font-size:12px;color:var(--t3)">No indicators.</span>'}</div>
+      <div class="stitle">URL features</div>
+      <div class="ufg">${show.map(k => { const v = f[k]; const bad = v === true && badKeys.includes(k); const good = v === true && k === 'trusted_tld'; return `<div class="ufc" style="${bad ? 'border-color:rgba(232,33,10,.5)' : good ? 'border-color:rgba(46,204,113,.28)' : ''}"><div class="ufl">${k.replace(/_/g, ' ')}</div><div class="ufv" style="${bad ? 'color:var(--red2)' : good ? 'color:var(--grn2)' : ''}">${esc(fmt(v))}</div></div>`; }).join('')}</div>
+</div>`;
+    const full = /^https?:\/\//i.test(raw) ? raw : 'https://' + raw;
+    document.getElementById('url-right').innerHTML = buildBrowser(raw, risky, p) + '\n' + netCardHTML(d, mode);
+    startShot(full);
+  } catch (e) {
+    document.getElementById('url-right').innerHTML = `<div class="gcard up" style="border-color:rgba(255,59,46,.5)"><div class="v-label" style="color:var(--red2);font-size:18px">No result</div><div style="font-size:13px;color:var(--t2);margin-top:8px">${esc(e.message || e)}</div></div>`;
+  } finally {
+    btn.innerHTML = BTN_ICON + ' Analyse URL'; btn.disabled = false;
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════
+// UI helpers and samples
+// ══════════════════════════════════════════════════════════════════
+function switchTab(t, btn) {
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('on')); btn.classList.add('on');
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+  document.getElementById('panel-' + t).classList.add('on');
+}
+function setURL(u) { document.getElementById('url-in').value = u; }
+
+const EX = {
+  ph1: { f: 'security@paypa1-verify.xyz', s: '⚠ URGENT: PayPal Account Suspended', b: 'Your account has been temporarily suspended.\n\nVerify within 24 hours:\nhttp://paypa1-account-restore.verify-now.xyz/secure/login?token=A3F9xK2m\n\n— PayPal Security', spf: 0, dkim: 0, dmarc: 0 },
+  ph2: { f: 'alerts@lloyds-secure-verify.click', s: 'Important: Lloyds account — immediate action required', b: 'Your account was flagged for unusual activity.\n\nVerify your details:\nhttp://lloyds-secure-verify.click/auth/verify?user=12345\n\nLloyds Security', spf: 0, dkim: 0, dmarc: 0 },
+  ph3: { f: 'noreply@amaz0n-help.ml', s: 'Amazon package held — action required', b: 'Unable to deliver order #112-3445982.\n\nConfirm address:\nhttp://amaz0n-help.ml/confirm?order=112-3445982\n\n— Amazon Delivery', spf: 0, dkim: 0, dmarc: 0 },
+  ph4: { f: 'it-support@company-password-reset.xyz', s: 'URGENT: Password expires TODAY', b: 'Your password expires TODAY. Reset now:\nhttp://company-password-reset.xyz/reset?user=employee&token=XY7823\n\nIT Support', spf: 0, dkim: 0, dmarc: 0 },
+  ok1: { f: 'hr.team@barclays.com', s: 'Q2 2026 Compliance Training Schedule', b: 'Dear Team,\n\nQ2 training modules:\n• AML refresher (due 15 June)\n• GDPR update (due 30 June)\n\nAccess: https://learning.barclays.com\n\nHR Team, Barclays', spf: 1, dkim: 1, dmarc: 1 },
+  ok2: { f: 'newsletters@bbc.co.uk', s: 'BBC News — Top stories', b: 'Good morning,\n\n1. UK economy grows 0.3%\nhttps://www.bbc.co.uk/news/business\n\n2. Climate deal signed\nhttps://www.bbc.co.uk/news/science', spf: 1, dkim: 1, dmarc: 1 },
+  ok3: { f: 'supervisor@gcu.ac.uk', s: 'PhD supervision — Tuesday 2pm', b: 'Hi Jude,\n\nSupervision: Tuesday 20 May, 2pm, Room G12.\nAgenda: Ch4, SHAP, Ch5.\n\nGCU', spf: 1, dkim: 1, dmarc: 1 },
+};
+function loadEx(k) {
+  const e = EX[k];
+  document.getElementById('ef').value = e.f; document.getElementById('es').value = e.s; document.getElementById('eb').value = e.b;
+  document.getElementById('cspf').checked = !!e.spf; document.getElementById('cdkim').checked = !!e.dkim; document.getElementById('cdmarc').checked = !!e.dmarc;
+  document.getElementById('email-left-result').innerHTML = '';
+  document.getElementById('email-right').innerHTML = `<div class="right-empty"><div class="right-empty-ico">✉️</div><div style="font-size:14px;font-weight:600;color:var(--t3)">Click Analyse Email to scan</div></div>`;
+}
+</script>
+
+</body>
+</html>

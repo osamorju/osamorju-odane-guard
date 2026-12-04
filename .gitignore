@@ -1,0 +1,35 @@
+# raw emails and full-text datasets (contain personal data)
+*.eml
+*.mbox
+**/Tar/
+**/data/dataset.csv
+backend/data/*
+!backend/data/.gitkeep
+
+# trained models, logs and generated reports
+*.ubj
+*.joblib
+*.pkl
+backend/logs/*
+backend/reports/*
+!backend/logs/.gitkeep
+!backend/reports/.gitkeep
+
+# secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Python / Node
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.DS_Store
+
+# outputs written when the Chapter 4 SHAP scripts are re-run
+thesis_figures_and_tables/shap/models/
+thesis_figures_and_tables/shap/reports/
+thesis_figures_and_tables/shap/figs/
+thesis_figures_and_tables/shap/*.npy

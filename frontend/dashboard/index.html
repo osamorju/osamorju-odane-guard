@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Odane Guard — Security Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+<!-- ── Sidebar ──────────────────────────────────────────────────────────── -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">
+      <svg width="20" height="20" viewBox="0 0 22 22" fill="none">
+        <path d="M11 2L3 6v5c0 4.42 3.41 8.56 8 9.54C16.59 19.56 20 15.42 20 11V6L11 2z"
+              fill="currentColor" opacity="0.2"/>
+        <path d="M11 2L3 6v5c0 4.42 3.41 8.56 8 9.54C16.59 19.56 20 15.42 20 11V6L11 2z"
+              stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M8 11l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div>
+      <div class="logo-name">Odane Guard</div>
+      <div class="logo-sub">Security Dashboard</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a class="nav-item active" href="#" data-page="overview">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      Overview
+    </a>
+    <a class="nav-item" href="#" data-page="detections">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      Detections
+    </a>
+    <a class="nav-item" href="#" data-page="models">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      Models
+    </a>
+    <a class="nav-item" href="#" data-page="scan">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 .18h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+      Manual Scan
+    </a>
+  </nav>
+
+  <div class="sidebar-status">
+    <div class="status-dot" id="status-dot"></div>
+    <span id="status-text">Connecting…</span>
+  </div>
+</aside>
+
+<!-- ── Main content ──────────────────────────────────────────────────────── -->
+<main class="main">
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <div>
+      <h1 class="page-title" id="page-title">Overview</h1>
+      <p class="page-sub" id="page-sub">Real-time threat intelligence</p>
+    </div>
+    <div class="topbar-right">
+      <div class="refresh-btn" onclick="refreshData()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.12"/>
+        </svg>
+        Refresh
+      </div>
+      <div class="uptime-badge" id="uptime-badge">—</div>
+    </div>
+  </header>
+
+  <!-- ══ PAGE: OVERVIEW ══════════════════════════════════════════════════ -->
+  <section class="page active" id="page-overview">
+
+    <!-- KPI row -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total scanned</div>
+        <div class="kpi-value" id="kpi-total">—</div>
+        <div class="kpi-trend up" id="kpi-cache">since start-up</div>
+      </div>
+      <div class="kpi-card danger">
+        <div class="kpi-label">Phishing detected</div>
+        <div class="kpi-value" id="kpi-phishing">—</div>
+        <div class="kpi-trend" id="kpi-phish-rate">—</div>
+      </div>
+      <div class="kpi-card safe">
+        <div class="kpi-label">Legitimate cleared</div>
+        <div class="kpi-value" id="kpi-legit">—</div>
+        <div class="kpi-trend down" id="kpi-agree">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Avg latency</div>
+        <div class="kpi-value" id="kpi-latency">—</div>
+        <div class="kpi-trend up" id="kpi-model-ms">—</div>
+      </div>
+    </div>
+
+    <!-- Charts row -->
+    <div class="charts-row">
+      <div class="chart-card wide">
+        <div class="chart-head">24-hour detection volume</div>
+        <canvas id="chart-volume" height="120"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="chart-head">Severity breakdown</div>
+        <canvas id="chart-severity" height="180"></canvas>
+      </div>
+    </div>
+
+    <!-- Recent detections -->
+    <div class="table-card">
+      <div class="table-head">
+        <span>Recent phishing detections</span>
+        <span class="table-badge" id="live-badge">● waiting for API</span>
+      </div>
+      <table class="detections-table">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Sender</th>
+            <th>Subject</th>
+            <th>Score</th>
+            <th>Action</th>
+            <th>Severity</th>
+          </tr>
+        </thead>
+        <tbody id="detections-tbody"></tbody>
+      </table>
+    </div>
+
+  </section>
+
+  <!-- ══ PAGE: DETECTIONS ═══════════════════════════════════════════════ -->
+  <section class="page" id="page-detections">
+    <div class="filter-bar">
+      <select class="filter-select" id="filter-label" onchange="applyFilters()">
+        <option value="">All verdicts</option>
+        <option value="PHISHING">Phishing</option>
+        <option value="LEGITIMATE">Legitimate</option>
+      </select>
+      <select class="filter-select" id="filter-severity" onchange="applyFilters()">
+        <option value="">All severities</option>
+        <option value="CRITICAL">Critical</option>
+        <option value="HIGH">High</option>
+        <option value="MEDIUM">Medium</option>
+        <option value="LOW">Low</option>
+        <option value="SAFE">Safe</option>
+      </select>
+      <input class="filter-input" id="filter-search" type="text" placeholder="Search sender or subject…" oninput="applyFilters()" />
+      <button class="filter-select" onclick="exportSiem('csv')">Export CSV (SIEM)</button>
+      <button class="filter-select" onclick="exportSiem('cef')">Export CEF</button>
+    </div>
+    <div class="table-card">
+      <table class="detections-table">
+        <thead>
+          <tr>
+            <th>ID</th><th>Time</th><th>Sender</th>
+            <th>Score</th><th>Verdict</th><th>Action</th><th>Latency</th>
+          </tr>
+        </thead>
+        <tbody id="all-detections-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══ PAGE: MODELS ════════════════════════════════════════════════════ -->
+  <section class="page" id="page-models">
+    <div class="model-grid" id="model-grid"><div class="ms-bar-label">Loading evaluation report…</div></div>
+    <div class="ms-bar-label" id="model-note" style="margin-top:10px"></div>
+
+    <!-- Feature importance -->
+    <div class="chart-card" style="margin-top:16px;">
+      <div class="chart-head">Top 15 features — mean |SHAP| on the held-out test set (from the evaluation report)</div>
+      <canvas id="chart-shap" height="200"></canvas>
+    </div>
+  </section>
+
+  <!-- ══ PAGE: MANUAL SCAN ═══════════════════════════════════════════════ -->
+  <section class="page" id="page-scan">
+    <div class="scan-layout">
+      <div class="scan-form-card">
+        <div class="form-group">
+          <label>From (sender)</label>
+          <input type="text" id="scan-from" placeholder="sender@domain.com" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" id="scan-subject" placeholder="Email subject line" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label>Body</label>
+          <textarea id="scan-body" rows="8" placeholder="Paste email body here…" class="form-input"></textarea>
+        </div>
+        <button class="scan-btn" onclick="runManualScan()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          Analyse Email
+        </button>
+      </div>
+
+      <div class="scan-result-panel" id="scan-result-panel">
+        <div class="scan-placeholder" id="scan-placeholder">
+          <svg width="36" height="36" viewBox="0 0 22 22" fill="none">
+            <path d="M11 2L3 6v5c0 4.42 3.41 8.56 8 9.54C16.59 19.56 20 15.42 20 11V6L11 2z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" opacity="0.25"/>
+          </svg>
+          <p>Results will appear here</p>
+        </div>
+        <div class="scan-result hidden" id="scan-result-content"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="js/vendor/chart.umd.js"></script>
+<script>/* API address: ?api=https://host/api/v1 overrides the default (http://localhost:8000/api/v1) */
+  window.ODANE_API_URL = new URLSearchParams(location.search).get("api") || window.ODANE_API_URL;</script>
+<script src="../outlook-addin/js/api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

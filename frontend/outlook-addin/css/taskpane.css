@@ -1,0 +1,436 @@
+/* Odane Guard — Outlook Add-in Styles
+   Aesthetic: Precision-industrial. Dark navy base, high-contrast whites,
+   mono accents. Like a professional security terminal built into your inbox. */
+
+:root {
+  --bg:       #0d1117;
+  --surface:  #161b22;
+  --surface2: #21262d;
+  --border:   #30363d;
+  --accent:   #2d7dd2;
+  --accent2:  #58a6ff;
+  --text:     #e6edf3;
+  --text2:    #8b949e;
+  --text3:    #484f58;
+  --danger:   #f85149;
+  --warning:  #d29922;
+  --safe:     #3fb950;
+  --radius:   10px;
+  --font:     'Syne', system-ui, sans-serif;
+  --mono:     'DM Mono', 'Courier New', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 0 0 1rem;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 10;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent2);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+}
+
+.header-name { color: var(--text); }
+
+.header-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 11px;
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+}
+.header-btn:hover { opacity: 0.85; }
+.header-btn:active { transform: scale(0.97); }
+
+/* ── States ──────────────────────────────────────────────────────────────── */
+.state { padding: 14px; }
+.hidden { display: none !important; }
+
+/* Idle */
+.idle-icon {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 0 1rem;
+  color: var(--text3);
+}
+.idle-msg {
+  text-align: center;
+  color: var(--text2);
+  font-size: 12.5px;
+  max-width: 220px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+.idle-msg strong { color: var(--text); }
+
+/* Loading */
+.loader-ring {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 0 1rem;
+}
+.loading-msg {
+  text-align: center;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 14px;
+}
+.loading-sub {
+  text-align: center;
+  color: var(--text3);
+  font-family: var(--mono);
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+/* ── Verdict banner ──────────────────────────────────────────────────────── */
+.verdict {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 10px;
+  border: 1px solid;
+  animation: slideIn 0.25s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.verdict.phishing  { background: rgba(248,81,73,0.08); border-color: rgba(248,81,73,0.35); }
+.verdict.legitimate{ background: rgba(63,185,80,0.08); border-color: rgba(63,185,80,0.35); }
+.verdict.uncertain { background: rgba(210,153,34,0.08); border-color: rgba(210,153,34,0.35); }
+
+.verdict-left { display: flex; align-items: center; gap: 10px; }
+
+.verdict-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.verdict-icon.phishing  { background: rgba(248,81,73,0.15); color: var(--danger); }
+.verdict-icon.legitimate{ background: rgba(63,185,80,0.15);  color: var(--safe); }
+.verdict-icon.uncertain { background: rgba(210,153,34,0.15); color: var(--warning); }
+
+.verdict-label {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.verdict-label.phishing  { color: var(--danger); }
+.verdict-label.legitimate{ color: var(--safe); }
+.verdict-label.uncertain { color: var(--warning); }
+
+.verdict-sub {
+  font-size: 11px;
+  color: var(--text2);
+  font-family: var(--mono);
+  margin-top: 2px;
+}
+
+.verdict-score {
+  font-size: 26px;
+  font-weight: 700;
+  font-family: var(--mono);
+  letter-spacing: -0.02em;
+}
+.verdict-score.phishing  { color: var(--danger); }
+.verdict-score.legitimate{ color: var(--safe); }
+.verdict-score.uncertain { color: var(--warning); }
+
+/* ── Action row ──────────────────────────────────────────────────────────── */
+.action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.action-chip {
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--mono);
+  padding: 3px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.06em;
+}
+.action-chip.BLOCK      { background: rgba(248,81,73,0.15);  color: var(--danger); }
+.action-chip.QUARANTINE { background: rgba(210,153,34,0.15); color: var(--warning); }
+.action-chip.REVIEW     { background: rgba(45,125,210,0.15); color: var(--accent2); }
+.action-chip.ALLOW      { background: rgba(63,185,80,0.15);  color: var(--safe); }
+
+.infer-time {
+  font-size: 10px;
+  color: var(--text3);
+  font-family: var(--mono);
+}
+
+/* ── Gauge ───────────────────────────────────────────────────────────────── */
+.gauge-wrap {
+  position: relative;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.gauge-svg { width: 100%; max-width: 200px; }
+.gauge-prob {
+  font-size: 20px;
+  font-weight: 700;
+  font-family: var(--mono);
+  color: var(--text);
+  margin-top: -8px;
+  letter-spacing: -0.02em;
+}
+
+/* ── Sections ────────────────────────────────────────────────────────────── */
+.section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+
+.agree-count {
+  font-family: var(--mono);
+  font-size: 10px;
+  background: var(--surface2);
+  padding: 2px 7px;
+  border-radius: 10px;
+  color: var(--text2);
+}
+
+/* Model bars */
+.model-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+}
+.model-bar-name {
+  width: 120px;
+  font-size: 11px;
+  color: var(--text2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 0;
+}
+.model-bar-name.primary { color: var(--accent2); }
+.model-bar-track {
+  flex: 1;
+  height: 5px;
+  background: var(--surface2);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.model-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.model-bar-val {
+  font-size: 11px;
+  font-family: var(--mono);
+  width: 38px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* SHAP feature list */
+.shap-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+}
+.shap-item:last-child { border-bottom: none; }
+
+.shap-dir {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.shap-dir.pos { background: var(--danger); }
+.shap-dir.neg { background: var(--safe); }
+
+.shap-feat {
+  flex: 1;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.shap-val-bar {
+  width: 60px;
+  height: 4px;
+  background: var(--surface2);
+  border-radius: 2px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.shap-val-fill { height: 100%; border-radius: 2px; }
+.shap-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  width: 44px;
+  text-align: right;
+  flex-shrink: 0;
+}
+.shap-num.pos { color: var(--danger); }
+.shap-num.neg { color: var(--safe); }
+
+/* ── Action buttons ──────────────────────────────────────────────────────── */
+.action-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.btn-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 0;
+  border-radius: var(--radius);
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid;
+  transition: opacity 0.15s, transform 0.1s;
+}
+.btn-action:hover  { opacity: 0.8; }
+.btn-action:active { transform: scale(0.97); }
+
+.btn-block {
+  background: rgba(248,81,73,0.12);
+  border-color: rgba(248,81,73,0.4);
+  color: var(--danger);
+}
+.btn-quarantine {
+  background: rgba(210,153,34,0.12);
+  border-color: rgba(210,153,34,0.4);
+  color: var(--warning);
+}
+.btn-allow {
+  background: rgba(63,185,80,0.12);
+  border-color: rgba(63,185,80,0.4);
+  color: var(--safe);
+}
+
+/* ── Feedback ────────────────────────────────────────────────────────────── */
+.feedback-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 2px;
+}
+.feedback-label {
+  font-size: 11px;
+  color: var(--text3);
+}
+.feedback-btn {
+  font-size: 11px;
+  color: var(--text2);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 3px 8px;
+  cursor: pointer;
+  font-family: var(--font);
+  transition: background 0.15s, color 0.15s;
+}
+.feedback-btn:hover {
+  background: var(--surface2);
+  color: var(--text);
+}
+
+/* ── Toast ───────────────────────────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 12px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  white-space: nowrap;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  z-index: 100;
+  animation: toastIn 0.2s ease;
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(8px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}

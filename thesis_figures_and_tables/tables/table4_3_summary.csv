@@ -1,0 +1,5 @@
+Feature category,Internal |r| range,Cross-category |r| range,Internal median |r|,Cross median |r|
+Header-based (12 features),0.00 - 0.83,0.00 - 0.48,0.10,0.04
+Content-based (11 features),0.00 - 0.92,0.00 - 0.77,0.06,0.05
+URL-based (14 features),0.00 - 1.00,0.00 - 0.85,0.08,0.03
+Linguistic (10 features),0.00 - 0.99,0.00 - 0.85,0.06,0.04
