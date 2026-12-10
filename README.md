@@ -3,34 +3,34 @@
 <p align="center"><b>Real-time phishing email detection using XGBoost</b><br>PhD research by Jude Osamor, Glasgow Caledonian University</p>
 
 <p align="center">
-  <img alt="PhD Thesis" src="https://img.shields.io/badge/PhD_Thesis-Glasgow_Caledonian_University-5a2d82?style=flat">
-  <img alt="License" src="https://img.shields.io/badge/License-Apache_2.0-blue?style=flat&logo=apache&logoColor=white">
-  <img alt="Last commit" src="https://img.shields.io/github/last-commit/osamorju/osamorju-odane-guard?style=flat">
-  <img alt="Top language" src="https://img.shields.io/github/languages/top/osamorju/osamorju-odane-guard?style=flat">
+  <a href="https://www.gcu.ac.uk/"><img alt="PhD Thesis" src="https://img.shields.io/badge/PhD_Thesis-Glasgow_Caledonian_University-5a2d82?style=flat"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-Apache_2.0-blue?style=flat&logo=apache&logoColor=white"></a>
+  <a href="https://github.com/osamorju/osamorju-odane-guard/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/osamorju/osamorju-odane-guard?style=flat"></a>
+  <a href="#repository-structure"><img alt="Top language" src="https://img.shields.io/github/languages/top/osamorju/osamorju-odane-guard?style=flat"></a>
 </p>
 
 <p align="center">
-  <img alt="Python" src="https://img.shields.io/badge/Python-3.11-3776AB?style=flat&logo=python&logoColor=white">
-  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0.110+-009688?style=flat&logo=fastapi&logoColor=white">
-  <img alt="XGBoost" src="https://img.shields.io/badge/XGBoost-2.0+-EB5424?style=flat">
-  <img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-1.4+-F7931E?style=flat&logo=scikitlearn&logoColor=white">
-  <img alt="SHAP" src="https://img.shields.io/badge/SHAP-explainable_AI-8A2BE2?style=flat">
-  <img alt="Docker" src="https://img.shields.io/badge/Docker-ready-2496ED?style=flat&logo=docker&logoColor=white">
+  <a href="https://www.python.org/"><img alt="Python" src="https://img.shields.io/badge/Python-3.11-3776AB?style=flat&logo=python&logoColor=white"></a>
+  <a href="https://fastapi.tiangolo.com/"><img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0.110+-009688?style=flat&logo=fastapi&logoColor=white"></a>
+  <a href="https://xgboost.readthedocs.io/"><img alt="XGBoost" src="https://img.shields.io/badge/XGBoost-2.0+-EB5424?style=flat"></a>
+  <a href="https://scikit-learn.org/"><img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-1.4+-F7931E?style=flat&logo=scikitlearn&logoColor=white"></a>
+  <a href="https://shap.readthedocs.io/"><img alt="SHAP" src="https://img.shields.io/badge/SHAP-explainable_AI-8A2BE2?style=flat"></a>
+  <a href="#3-run-with-docker"><img alt="Docker" src="https://img.shields.io/badge/Docker-ready-2496ED?style=flat&logo=docker&logoColor=white"></a>
 </p>
 
 <p align="center">
-  <img alt="React" src="https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react&logoColor=black">
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat&logo=typescript&logoColor=white">
-  <img alt="Vite" src="https://img.shields.io/badge/Vite-build-646CFF?style=flat&logo=vite&logoColor=white">
-  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?style=flat&logo=tailwindcss&logoColor=white">
-  <img alt="Chrome" src="https://img.shields.io/badge/Chrome-Manifest_V3-4285F4?style=flat&logo=googlechrome&logoColor=white">
-  <img alt="Outlook" src="https://img.shields.io/badge/Outlook-add--in-0078D4?style=flat&logo=microsoftoutlook&logoColor=white">
+  <a href="https://react.dev/"><img alt="React" src="https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react&logoColor=black"></a>
+  <a href="https://www.typescriptlang.org/"><img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat&logo=typescript&logoColor=white"></a>
+  <a href="https://vite.dev/"><img alt="Vite" src="https://img.shields.io/badge/Vite-build-646CFF?style=flat&logo=vite&logoColor=white"></a>
+  <a href="https://tailwindcss.com/"><img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?style=flat&logo=tailwindcss&logoColor=white"></a>
+  <a href="#4-install-the-chrome-extension"><img alt="Chrome" src="https://img.shields.io/badge/Chrome-Manifest_V3-4285F4?style=flat&logo=googlechrome&logoColor=white"></a>
+  <a href="#5-outlook-add-in-and-dashboard"><img alt="Outlook" src="https://img.shields.io/badge/Outlook-add--in-0078D4?style=flat&logo=microsoftoutlook&logoColor=white"></a>
 </p>
 
 <p align="center">
-  <img alt="Features" src="https://img.shields.io/badge/Features-47_engineered-2ea44f?style=flat">
-  <img alt="Model" src="https://img.shields.io/badge/Model-calibrated_XGBoost-2ea44f?style=flat">
-  <img alt="Dataset" src="https://img.shields.io/badge/Dataset-50,000_emails-2ea44f?style=flat">
+  <a href="dataset/feature_definitions_47.csv"><img alt="Features" src="https://img.shields.io/badge/Features-47_engineered-2ea44f?style=flat"></a>
+  <a href="backend/models"><img alt="Model" src="https://img.shields.io/badge/Model-calibrated_XGBoost-2ea44f?style=flat"></a>
+  <a href="#datasets"><img alt="Dataset" src="https://img.shields.io/badge/Dataset-14,039_emails-2ea44f?style=flat"></a>
 </p>
 
 <p align="center">
@@ -63,10 +63,10 @@ It reads an email, computes **47 engineered features** from its headers, content
 ## How it works
 
 <p align="center">
-  <img alt="Header" src="https://img.shields.io/badge/Header-12_features-1f5f99?style=flat-square">
-  <img alt="Content" src="https://img.shields.io/badge/Content-11_features-d9822b?style=flat-square">
-  <img alt="URL" src="https://img.shields.io/badge/URL-14_features-3a9a5b?style=flat-square">
-  <img alt="Linguistic" src="https://img.shields.io/badge/Linguistic-10_features-8e5bb5?style=flat-square">
+  <a href="dataset/feature_definitions_47.csv"><img alt="Header" src="https://img.shields.io/badge/Header-12_features-1f5f99?style=flat-square"></a>
+  <a href="dataset/feature_definitions_47.csv"><img alt="Content" src="https://img.shields.io/badge/Content-11_features-d9822b?style=flat-square"></a>
+  <a href="dataset/feature_definitions_47.csv"><img alt="URL" src="https://img.shields.io/badge/URL-14_features-3a9a5b?style=flat-square"></a>
+  <a href="dataset/feature_definitions_47.csv"><img alt="Linguistic" src="https://img.shields.io/badge/Linguistic-10_features-8e5bb5?style=flat-square"></a>
 </p>
 
 ```mermaid
@@ -107,10 +107,10 @@ flowchart LR
 ## Results
 
 <p align="center">
-  <img alt="XGBoost accuracy" src="https://img.shields.io/badge/XGBoost_accuracy-99.7%-2ea44f?style=flat-square">
-  <img alt="AUC" src="https://img.shields.io/badge/AUC-1.000-2ea44f?style=flat-square">
-  <img alt="False negatives" src="https://img.shields.io/badge/False_negatives-0_of_409-2ea44f?style=flat-square">
-  <img alt="Model time" src="https://img.shields.io/badge/Model_time-0.25_ms_per_email-6a737d?style=flat-square">
+  <a href="backend/reports/evaluation_report.json"><img alt="XGBoost accuracy" src="https://img.shields.io/badge/XGBoost_accuracy-99.7%-2ea44f?style=flat-square"></a>
+  <a href="backend/reports/evaluation_report.json"><img alt="AUC" src="https://img.shields.io/badge/AUC-1.000-2ea44f?style=flat-square"></a>
+  <a href="backend/reports/evaluation_report.json"><img alt="False negatives" src="https://img.shields.io/badge/False_negatives-0_of_409-2ea44f?style=flat-square"></a>
+  <a href="backend/reports/evaluation_report.json"><img alt="Model time" src="https://img.shields.io/badge/Model_time-0.25_ms_per_email-6a737d?style=flat-square"></a>
 </p>
 
 **Models in this repository** (`backend/models/saved/`), trained on `dataset/features_47.csv` with a stratified 80/15/5 split (seed 42) and evaluated on the 702-email test set (293 legitimate, 409 phishing):
@@ -131,9 +131,9 @@ The thesis (Chapters 4 and 5) also reports results from the compiled 49,000-emai
 ## Quick start
 
 <p align="center">
-  <img alt="Python" src="https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white">
-  <img alt="Node.js" src="https://img.shields.io/badge/Node.js-LTS-339933?style=flat-square&logo=nodedotjs&logoColor=white">
-  <img alt="pnpm" src="https://img.shields.io/badge/pnpm-extension_build-F69220?style=flat-square&logo=pnpm&logoColor=white">
+  <a href="https://www.python.org/"><img alt="Python" src="https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white"></a>
+  <a href="https://nodejs.org/"><img alt="Node.js" src="https://img.shields.io/badge/Node.js-LTS-339933?style=flat-square&logo=nodedotjs&logoColor=white"></a>
+  <a href="https://pnpm.io/"><img alt="pnpm" src="https://img.shields.io/badge/pnpm-extension_build-F69220?style=flat-square&logo=pnpm&logoColor=white"></a>
 </p>
 
 ### 1. Try it with no installation
@@ -212,9 +212,9 @@ In Outlook, choose **Get Add-ins -> My add-ins -> Add a custom add-in** and sele
 ## API reference
 
 <p align="center">
-  <img alt="OpenAPI" src="https://img.shields.io/badge/OpenAPI-/docs-6BA539?style=flat-square&logo=openapiinitiative&logoColor=white">
-  <img alt="Auth" src="https://img.shields.io/badge/Auth-RS256_JWT_(optional)-000000?style=flat-square&logo=jsonwebtokens&logoColor=white">
-  <img alt="Errors" src="https://img.shields.io/badge/Errors-RFC_7807-6a737d?style=flat-square">
+  <a href="#api-reference"><img alt="OpenAPI" src="https://img.shields.io/badge/OpenAPI-/docs-6BA539?style=flat-square&logo=openapiinitiative&logoColor=white"></a>
+  <a href="#configuration"><img alt="Auth" src="https://img.shields.io/badge/Auth-RS256_JWT_(optional)-000000?style=flat-square&logo=jsonwebtokens&logoColor=white"></a>
+  <a href="https://www.rfc-editor.org/rfc/rfc7807"><img alt="Errors" src="https://img.shields.io/badge/Errors-RFC_7807-6a737d?style=flat-square"></a>
 </p>
 
 All endpoints are under `/api/v1`.
@@ -253,10 +253,10 @@ Real API keys are never committed: `.env` is listed in `.gitignore`.
 ## Datasets
 
 <p align="center">
-  <img alt="Emails" src="https://img.shields.io/badge/Emails-14,039_unique-2ea44f?style=flat-square">
-  <img alt="Legitimate" src="https://img.shields.io/badge/Legitimate-5,866-2ea44f?style=flat-square">
-  <img alt="Phishing" src="https://img.shields.io/badge/Phishing-8,173-d73a49?style=flat-square">
-  <img alt="Duplicates removed" src="https://img.shields.io/badge/Duplicates_removed-SHA--256-6a737d?style=flat-square">
+  <a href="dataset"><img alt="Emails" src="https://img.shields.io/badge/Emails-14,039_unique-2ea44f?style=flat-square"></a>
+  <a href="dataset"><img alt="Legitimate" src="https://img.shields.io/badge/Legitimate-5,866-2ea44f?style=flat-square"></a>
+  <a href="dataset"><img alt="Phishing" src="https://img.shields.io/badge/Phishing-8,173-d73a49?style=flat-square"></a>
+  <a href="dataset/build_report.md"><img alt="Duplicates removed" src="https://img.shields.io/badge/Duplicates_removed-SHA--256-6a737d?style=flat-square"></a>
 </p>
 
 | File | Contents |
@@ -275,11 +275,11 @@ Real API keys are never committed: `.env` is listed in `.gitignore`.
 ## Reproducing the thesis results
 
 <p align="center">
-  <img alt="pandas" src="https://img.shields.io/badge/pandas-data-150458?style=flat-square&logo=pandas&logoColor=white">
-  <img alt="NumPy" src="https://img.shields.io/badge/NumPy-arrays-013243?style=flat-square&logo=numpy&logoColor=white">
-  <img alt="Matplotlib" src="https://img.shields.io/badge/Matplotlib-figures-11557c?style=flat-square">
-  <img alt="SciPy" src="https://img.shields.io/badge/SciPy-statistics-8CAAE6?style=flat-square&logo=scipy&logoColor=white">
-  <img alt="SHAP" src="https://img.shields.io/badge/SHAP-TreeExplainer-8A2BE2?style=flat-square">
+  <a href="https://pandas.pydata.org/"><img alt="pandas" src="https://img.shields.io/badge/pandas-data-150458?style=flat-square&logo=pandas&logoColor=white"></a>
+  <a href="https://numpy.org/"><img alt="NumPy" src="https://img.shields.io/badge/NumPy-arrays-013243?style=flat-square&logo=numpy&logoColor=white"></a>
+  <a href="https://matplotlib.org/"><img alt="Matplotlib" src="https://img.shields.io/badge/Matplotlib-figures-11557c?style=flat-square"></a>
+  <a href="https://scipy.org/"><img alt="SciPy" src="https://img.shields.io/badge/SciPy-statistics-8CAAE6?style=flat-square&logo=scipy&logoColor=white"></a>
+  <a href="https://shap.readthedocs.io/"><img alt="SHAP" src="https://img.shields.io/badge/SHAP-TreeExplainer-8A2BE2?style=flat-square"></a>
 </p>
 
 **Retrain the committed models** from `dataset/features_47.csv`: run `thesis_figures_and_tables/shap/1_train_from_features.py` (below); it writes the models and `evaluation_report.json` shown in [Results](#results).
@@ -405,8 +405,8 @@ Released under the [Apache License 2.0](LICENSE). The SpamAssassin corpus and ot
 ## Author
 
 <p align="center">
-  <img alt="Author" src="https://img.shields.io/badge/Author-Jude_Osamor-5a2d82?style=flat-square">
-  <img alt="Institution" src="https://img.shields.io/badge/Institution-Glasgow_Caledonian_University-5a2d82?style=flat-square">
+  <a href="https://github.com/osamorju"><img alt="Author" src="https://img.shields.io/badge/Author-Jude_Osamor-5a2d82?style=flat-square"></a>
+  <a href="https://www.gcu.ac.uk/"><img alt="Institution" src="https://img.shields.io/badge/Institution-Glasgow_Caledonian_University-5a2d82?style=flat-square"></a>
   <a href="https://github.com/osamorju"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-osamorju-181717?style=flat-square&logo=github&logoColor=white"></a>
 </p>
 
